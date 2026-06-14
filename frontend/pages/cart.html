@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mon Panier – Jolof Papeterie</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../assets/css/main.css?v=20260623">
+  <link rel="stylesheet" href="../assets/css/premium.css">
+  <style>
+    .cart-page { padding: 50px 0; min-height: 60vh; }
+    .cart-grid { display: grid; grid-template-columns: 1fr 380px; gap: 30px; align-items: start; }
+    .cart-items-table { background: var(--white); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); overflow: hidden; }
+    .cart-items-table table { width: 100%; border-collapse: collapse; }
+    .cart-items-table th { background: var(--blue-dark); color: var(--white); padding: 14px 20px; text-align: left; font-size: .87rem; font-weight: 600; }
+    .cart-items-table td { padding: 16px 20px; border-bottom: 1px solid var(--gray-100); vertical-align: middle; }
+    .cart-items-table tr:last-child td { border-bottom: none; }
+    .cart-product-info { display: flex; align-items: center; gap: 14px; }
+    .cart-product-info img { width: 70px; height: 70px; object-fit: contain; border-radius: 8px; background: var(--gray-100); padding: 5px; }
+    .cart-product-info .name { font-weight: 600; color: var(--gray-800); font-size: .9rem; }
+    .cart-product-info .brand { font-size: .78rem; color: var(--orange); }
+    .qty-control { display: flex; align-items: center; gap: 8px; }
+    .qty-control button { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--gray-300); display: flex; align-items: center; justify-content: center; font-size: .75rem; transition: var(--transition); }
+    .qty-control button:hover { border-color: var(--orange); color: var(--orange); }
+    .qty-control input { width: 45px; text-align: center; border: 1px solid var(--gray-300); border-radius: 6px; padding: 5px; font-size: .9rem; font-weight: 600; }
+    .remove-btn { color: var(--gray-400); transition: var(--transition); padding: 6px; border-radius: 6px; }
+    .remove-btn:hover { color: var(--danger); background: rgba(220,53,69,.08); }
+    .cart-summary { background: var(--white); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); padding: 28px; position: sticky; top: 80px; }
+    .cart-summary h3 { color: var(--blue-dark); margin-bottom: 20px; padding-bottom: 12px; border-bottom: 2px solid var(--gray-200); }
+    .summary-row { display: flex; justify-content: space-between; margin-bottom: 12px; font-size: .9rem; }
+    .summary-row.total { font-weight: 700; font-size: 1.1rem; color: var(--blue-dark); border-top: 2px solid var(--gray-200); padding-top: 14px; margin-top: 8px; }
+    .cart-empty-page { text-align: center; padding: 80px 20px; }
+    .cart-empty-page i { font-size: 5rem; color: var(--gray-300); margin-bottom: 20px; display: block; }
+    .cart-empty-page h2 { color: var(--gray-600); margin-bottom: 12px; }
+    @media (max-width: 768px) {
+      .cart-grid { grid-template-columns: 1fr; }
+      .cart-items-table th:nth-child(4), .cart-items-table td:nth-child(4) { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="container">
+    <div class="flex-between">
+      <span><i class="fas fa-map-marker-alt"></i> Marché Colobane, Dakar</span>
+      <a href="tel:+221772952093"><i class="fas fa-phone"></i> +221 77 295 20 93</a>
+    </div>
+  </div>
+</div>
+
+<header class="header">
+  <div class="navbar">
+    <div class="container">
+      <button class="hamburger" id="hamburgerBtn"><span></span><span></span><span></span></button>
+      <a href="../index.html" class="navbar__logo">
+        <img src="../assets/images/logo-jp.jpeg" alt="Jolof Papeterie">
+        <div class="navbar__logo-text">
+          <span class="brand">Jolof Papeterie</span>
+          <span class="slogan">Qualité & Proximité</span>
+        </div>
+      </a>
+      <div class="navbar__search">
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="Rechercher un produit…">
+          <button onclick="handleSearch()"><i class="fas fa-search"></i></button>
+        </div>
+      </div>
+      <div class="navbar__actions">
+        <a href="shop.html" class="nav-icon-btn"><i class="fas fa-store"></i><span>Boutique</span></a>
+        <button class="nav-icon-btn" id="cartToggle"><i class="fas fa-shopping-cart"></i><span>Panier</span><span class="badge" id="cartBadge">0</span></button>
+        <a href="https://wa.me/221772952093" target="_blank" class="nav-icon-btn btn-whatsapp-nav"><i class="fab fa-whatsapp"></i><span>Commander</span></a>
+      </div>
+    </div>
+  </div>
+  <nav class="nav-menu">
+    <div class="container">
+      <a href="../index.html" class="nav-menu__link"><i class="fas fa-home"></i> Accueil</a>
+      <a href="shop.html" class="nav-menu__link">Boutique</a>
+      <a href="brands.html" class="nav-menu__link">Nos Marques</a>
+      <a href="about.html" class="nav-menu__link">À Propos</a>
+      <a href="contact.html" class="nav-menu__link">Contact</a>
+      <a href="partners.html" class="nav-menu__link">Partenaires</a>
+    </div>
+  </nav>
+</header>
+
+<div class="breadcrumb">
+  <div class="container">
+    <ul class="breadcrumb__list">
+      <li><a href="../index.html">Accueil</a></li>
+      <li>Mon Panier</li>
+    </ul>
+  </div>
+</div>
+
+<main class="cart-page">
+  <div class="container">
+    <h1 style="margin-bottom:30px;color:var(--blue-dark)"><i class="fas fa-shopping-cart" style="color:var(--orange)"></i> Mon Panier</h1>
+
+    <div id="cartPageContent">
+      <!-- Rempli par JS -->
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div style="padding:30px 0;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px">
+      <div>
+        <a href="../index.html" style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+          <img src="../assets/images/logo-jp.jpeg" alt="Jolof Papeterie" style="height:45px">
+          <div><div style="color:#fff;font-weight:800">Jolof Papeterie</div><div style="color:var(--orange);font-size:.7rem">Qualité & Proximité</div></div>
+        </a>
+        <p style="font-size:.83rem">Marché Colobane, Dakar | +221 77 295 20 93</p>
+      </div>
+      <div style="text-align:right">
+        <p style="font-size:.83rem">&copy; 2024 Jolof Papeterie. Tous droits réservés.</p>
+        <a href="https://wa.me/221772952093" target="_blank" class="btn btn-whatsapp btn-sm" style="margin-top:10px"><i class="fab fa-whatsapp"></i> Commander sur WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/221772952093" target="_blank" class="whatsapp-float">
+  <i class="fab fa-whatsapp"></i>
+  <span class="whatsapp-tooltip">Commander sur WhatsApp</span>
+</a>
+<button class="scroll-top" id="scrollTop"><i class="fas fa-chevron-up"></i></button>
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-sidebar__header"><h3><i class="fas fa-shopping-cart"></i> Mon Panier</h3><button class="cart-close" onclick="closeCart()"><i class="fas fa-times"></i></button></div>
+  <div class="cart-sidebar__items" id="cartItems"></div>
+  <div class="cart-sidebar__footer">
+    <div class="cart-total"><span>Total</span><span id="cartTotal">0 FCFA</span></div>
+    <a href="cart.html" class="btn btn-secondary btn-block" style="margin-bottom:10px"><i class="fas fa-shopping-cart"></i> Voir le panier</a>
+    <a href="https://wa.me/221772952093" target="_blank" class="btn btn-whatsapp btn-block" id="whatsappOrderBtn"><i class="fab fa-whatsapp"></i> Commander sur WhatsApp</a>
+  </div>
+</div>
+
+
+<!-- BOTTOM NAV -->
+
+<!-- ===================== MOBILE MENU ===================== -->
+<div class="mobile-menu-overlay" id="mobileOverlay"></div>
+<div class="mobile-menu" id="mobileMenu">
+  <div class="mobile-menu__header">
+    <img src="../assets/images/logo-jp.jpeg" alt="Jolof Papeterie">
+    <button class="mobile-close" id="mobileClose"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="mobile-menu__search">
+    <input type="text" placeholder="Rechercher…" onkeyup="if(event.key===\'Enter\') handleSearch()">
+  </div>
+  <nav class="mobile-menu__nav">
+    <a href="../index.html"><i class="fas fa-home"></i> Accueil</a>
+    <a href="shop.html"><i class="fas fa-store"></i> Boutique</a>
+    <a href="categories.html"><i class="fas fa-th-large"></i> Catégories</a>
+    <a href="brands.html"><i class="fas fa-award"></i> Nos Marques</a>
+    <a href="about.html"><i class="fas fa-info-circle"></i> À Propos</a>
+    <a href="blog.html"><i class="fas fa-blog"></i> Conseils</a>
+    <a href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
+    <a href="faq.html"><i class="fas fa-question-circle"></i> FAQ</a>
+    <a href="partners.html"><i class="fas fa-handshake"></i> Partenaires</a>
+    <a href="shop.html?sale=true" style="color:var(--orange)"><i class="fas fa-tag"></i> Promotions</a>
+  </nav>
+  <div class="mobile-menu__footer">
+    <a href="tel:+221772952093" class="btn btn-secondary btn-block" style="margin-bottom:10px"><i class="fas fa-phone"></i> +221 77 295 20 93</a>
+    <a href="https://wa.me/221772952093" target="_blank" class="btn btn-whatsapp btn-block"><i class="fab fa-whatsapp"></i> Commander sur WhatsApp</a>
+  </div>
+</div>
+
+<nav class="bottom-nav" id="bottomNav">
+  <a href="../index.html" class="bottom-nav__item" data-page="home"><i class="fas fa-home"></i><span>Accueil</span></a>
+  <a href="./shop.html" class="bottom-nav__item" data-page="shop"><i class="fas fa-store"></i><span>Boutique</span></a>
+  <a href="./cart.html" class="bottom-nav__item" data-page="cart"><i class="fas fa-shopping-cart"></i><span>Panier</span><span class="bottom-nav__badge" id="bnCartBadge"></span></a>
+  <button class="bottom-nav__item" onclick="document.getElementById('searchInput')?.focus();window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-search"></i><span>Chercher</span></button>
+  <button class="bottom-nav__item" onclick="openMobileMenu()"><i class="fas fa-bars"></i><span>Menu</span></button>
+</nav>
+<script src="../assets/js/main.js?v=20260623"></script>
+<script src="../assets/js/chatbot.js"></script>
+<script>
+function renderCartPage() {
+  const content = document.getElementById('cartPageContent');
+  if (cart.length === 0) {
+    content.innerHTML = `
+      <div class="cart-empty-page">
+        <i class="fas fa-shopping-cart"></i>
+        <h2>Votre panier est vide</h2>
+        <p style="color:var(--gray-500);margin-bottom:28px">Découvrez notre catalogue et ajoutez des produits à votre panier.</p>
+        <a href="shop.html" class="btn btn-primary btn-lg"><i class="fas fa-store"></i> Découvrir la boutique</a>
+      </div>`;
+    return;
+  }
+
+  content.innerHTML = `
+    <div class="cart-grid">
+      <div>
+        <div class="cart-items-table">
+          <table>
+            <thead><tr>
+              <th>Produit</th>
+              <th>Prix unitaire</th>
+              <th>Quantité</th>
+              <th>Total</th>
+              <th></th>
+            </tr></thead>
+            <tbody id="cartTableBody"></tbody>
+          </table>
+        </div>
+        <div style="display:flex;gap:12px;margin-top:16px;flex-wrap:wrap">
+          <a href="shop.html" class="btn btn-outline btn-sm"><i class="fas fa-arrow-left"></i> Continuer les achats</a>
+          <button class="btn btn-sm" style="color:var(--danger);border:1px solid var(--danger)" onclick="clearCart();renderCartPage()"><i class="fas fa-trash"></i> Vider le panier</button>
+        </div>
+      </div>
+      <div class="cart-summary">
+        <h3>Récapitulatif</h3>
+        <div class="summary-row"><span>Sous-total (${cart.reduce((s,i)=>s+i.qty,0)} article(s))</span><span id="pageSubtotal"></span></div>
+        <div class="summary-row"><span>Livraison</span><span style="color:var(--success)">À confirmer</span></div>
+        <div class="summary-row total"><span>Total estimé</span><span id="pageTotal"></span></div>
+        <a href="checkout.html" class="btn btn-primary btn-block btn-lg" style="margin-top:16px;margin-bottom:10px"><i class="fas fa-lock"></i> Valider la commande</a>
+        <a href="https://wa.me/221772952093?text=${encodeURIComponent(buildWhatsAppMessage?.() || '')}" target="_blank" class="btn btn-whatsapp btn-block" id="waCartBtn"><i class="fab fa-whatsapp"></i> Commander via WhatsApp</a>
+        <div style="margin-top:18px;padding:14px;background:var(--gray-100);border-radius:8px;font-size:.82rem;color:var(--gray-600)">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><i class="fas fa-shield-alt" style="color:var(--success)"></i> Paiement sécurisé</div>
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><i class="fas fa-shipping-fast" style="color:var(--orange)"></i> Livraison disponible à Dakar</div>
+          <div style="display:flex;align-items:center;gap:8px"><i class="fas fa-headset" style="color:var(--blue-dark)"></i> Support WhatsApp : +221 77 295 20 93</div>
+        </div>
+      </div>
+    </div>`;
+
+  const tbody = document.getElementById('cartTableBody');
+  tbody.innerHTML = cart.map(item => `
+    <tr>
+      <td>
+        <div class="cart-product-info">
+          <img src="${item.image}" alt="${item.name}" onerror="this.src='../assets/images/placeholder.svg'">
+          <div>
+            <div class="name">${item.name}</div>
+          </div>
+        </div>
+      </td>
+      <td><strong>${item.price.toLocaleString()} FCFA</strong></td>
+      <td>
+        <div class="qty-control">
+          <button onclick="updateQty(${item.id},-1);renderCartPage()"><i class="fas fa-minus"></i></button>
+          <input type="number" value="${item.qty}" min="1" onchange="setQty(${item.id},parseInt(this.value))">
+          <button onclick="updateQty(${item.id},1);renderCartPage()"><i class="fas fa-plus"></i></button>
+        </div>
+      </td>
+      <td><strong>${(item.price * item.qty).toLocaleString()} FCFA</strong></td>
+      <td><button class="remove-btn" onclick="removeFromCart(${item.id});renderCartPage()"><i class="fas fa-trash"></i></button></td>
+    </tr>`).join('');
+
+  const total = getCartTotal();
+  document.getElementById('pageSubtotal').textContent = `${total.toLocaleString()} FCFA`;
+  document.getElementById('pageTotal').textContent = `${total.toLocaleString()} FCFA`;
+
+  const waBtn = document.getElementById('waCartBtn');
+  if (waBtn && typeof buildWhatsAppMessage === 'function') {
+    waBtn.href = `https://wa.me/221772952093?text=${encodeURIComponent(buildWhatsAppMessage())}`;
+  }
+}
+
+function setQty(id, qty) {
+  const item = cart.find(i => i.id === id);
+  if (!item) return;
+  if (qty <= 0) removeFromCart(id);
+  else { item.qty = qty; saveCart(); }
+  renderCartPage();
+}
+
+document.addEventListener('DOMContentLoaded', renderCartPage);
+window.setQty = setQty;
+window.renderCartPage = renderCartPage;
+</script>
+</body>
+</html>
+

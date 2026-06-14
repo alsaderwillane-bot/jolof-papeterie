@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catégories – Jolof Papeterie | Fournitures scolaires & bureau Dakar</title>
+  <meta name="description" content="Explorez toutes les catégories de produits Jolof Papeterie : écriture, cahiers, organisation, bureautique, correction et bien plus. Dakar, Sénégal.">
+  <meta name="keywords" content="catégories papeterie Dakar, fournitures scolaires Sénégal, stylos cahiers organisation bureau">
+  <meta name="author" content="Jolof Papeterie">
+  <link rel="canonical" href="https://www.jolofpapeterie.com/pages/categories.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Catégories – Jolof Papeterie">
+  <meta property="og:description" content="Toutes les catégories de fournitures scolaires et bureau chez Jolof Papeterie à Dakar.">
+  <meta property="og:url" content="https://www.jolofpapeterie.com/pages/categories.html">
+  <meta property="og:image" content="https://www.jolofpapeterie.com/assets/images/logo-jp.jpeg">
+  <meta property="og:locale" content="fr_SN">
+  <meta property="og:site_name" content="Jolof Papeterie">
+  <meta name="robots" content="index, follow">
+  <link rel="alternate" hreflang="fr-SN" href="https://www.jolofpapeterie.com/pages/categories.html">
+
+  <!-- Schema.org – CollectionPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Catégories – Jolof Papeterie Dakar",
+    "description": "Explorez toutes les catégories de produits Jolof Papeterie : écriture, cahiers, organisation, bureautique, sacs et bien plus.",
+    "url": "https://www.jolofpapeterie.com/pages/categories.html",
+    "inLanguage": "fr-SN",
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type":"ListItem","position":1,"name":"Accueil","item":"https://www.jolofpapeterie.com/"},
+        {"@type":"ListItem","position":2,"name":"Catégories","item":"https://www.jolofpapeterie.com/pages/categories.html"}
+      ]
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../assets/css/main.css?v=20260623">
+  <link rel="stylesheet" href="../assets/css/premium.css">
+
+  <style>
+    .page-hero {
+      background: url('/uploads/hero-categorie.webp') center/cover no-repeat;
+      padding: 80px 0 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    .page-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(26,47,122,0.82) 0%, rgba(13,30,79,0.75) 100%);
+      pointer-events: none;
+    }
+    .page-hero .container { position: relative; z-index: 1; }
+    .page-hero__breadcrumb {
+      display: flex; align-items: center; gap: 8px;
+      font-size: .85rem; color: rgba(255,255,255,.7);
+      margin-bottom: 20px;
+    }
+    .page-hero__breadcrumb a { color: rgba(255,255,255,.7); text-decoration: none; }
+    .page-hero__breadcrumb a:hover { color: var(--orange); }
+    .page-hero__breadcrumb .sep { color: rgba(255,255,255,.4); font-size: .7rem; }
+    .page-hero__breadcrumb .current { color: var(--white); font-weight: 600; }
+    .page-hero h1 { font-size: 2.4rem; font-weight: 800; color: var(--white); margin-bottom: 14px; }
+    .page-hero p { font-size: 1.05rem; color: rgba(255,255,255,.8); max-width: 580px; }
+
+    /* Categories grid */
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 28px;
+    }
+    .cat-card {
+      background: linear-gradient(to bottom right, #ffffff, #f8fbff);
+      border-radius: 22px;
+      border: 1.5px solid rgba(11,44,109,.07);
+      box-shadow: 0 4px 24px rgba(11,44,109,.07);
+      transition: all .35s cubic-bezier(.34,1.2,.64,1);
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+    }
+    .cat-card::before {
+      content:'';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg,rgba(244,121,32,.0),rgba(244,121,32,.05));
+      opacity: 0; transition: opacity .35s ease; border-radius: inherit; z-index: 0;
+    }
+    .cat-card:hover::before { opacity: 1; }
+    .cat-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 25px 60px rgba(11,44,109,.14);
+      border-color: var(--orange);
+    }
+    .cat-card__img {
+      position: relative;
+      height: 180px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #1a2f7a, #2d4fa0);
+      flex-shrink: 0;
+    }
+    .cat-card__img img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform .5s cubic-bezier(.34,1.1,.64,1);
+    }
+    .cat-card:hover .cat-card__img img { transform: scale(1.1); }
+    .cat-card__img-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(11,28,80,.65) 0%, rgba(11,28,80,.1) 55%, transparent 100%);
+    }
+    .cat-card__icon {
+      position: absolute;
+      top: 14px; left: 14px;
+      width: 46px; height: 46px; border-radius: 12px;
+      background: rgba(255,255,255,.22);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,.35);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.25rem; color: var(--white);
+      transition: all .35s cubic-bezier(.34,1.2,.64,1);
+      box-shadow: 0 4px 14px rgba(0,0,0,.15);
+    }
+    .cat-card:hover .cat-card__icon {
+      background: var(--orange);
+      border-color: transparent;
+      transform: rotate(-6deg) scale(1.1);
+      box-shadow: 0 8px 22px rgba(244,121,32,.45);
+    }
+    .cat-card__count {
+      position: absolute;
+      bottom: 10px; right: 12px;
+      font-size: .75rem; font-weight: 600; color: rgba(255,255,255,.9);
+      background: rgba(0,0,0,.3); padding: 3px 10px; border-radius: 20px;
+    }
+    .cat-card__body {
+      padding: 22px 24px 24px;
+      flex: 1; display: flex; flex-direction: column;
+      position: relative; z-index: 1;
+    }
+    .cat-card__name {
+      font-size: 1.08rem; font-weight: 700;
+      color: var(--blue-dark); margin-bottom: 8px;
+      transition: color .2s;
+    }
+    .cat-card:hover .cat-card__name { color: var(--orange); }
+    .cat-card__desc {
+      font-size: .845rem; color: var(--gray-600);
+      line-height: 1.65; margin-bottom: 18px; flex: 1;
+    }
+    .cat-card__link {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: .85rem; font-weight: 700;
+      color: var(--orange); transition: gap .25s;
+    }
+    .cat-card:hover .cat-card__link { gap: 12px; }
+
+    /* Animations fade-up staggered */
+    .cat-reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity .55s ease, transform .55s cubic-bezier(.34,1.1,.64,1);
+    }
+    .cat-reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* Mini photos strip en bas de l'image */
+    .cat-card__photos {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      display: flex;
+      height: 52px;
+      overflow: hidden;
+    }
+    .cat-card__photos img {
+      flex: 1; object-fit: cover; height: 100%;
+      border: 1.5px solid rgba(255,255,255,.3);
+      transition: transform .4s;
+    }
+    .cat-card:hover .cat-card__photos img { transform: scale(1.12); }
+
+    /* Stats bar */
+    .stats-bar {
+      background: var(--blue-dark);
+      padding: 28px 0;
+    }
+    .stats-bar__grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      text-align: center;
+    }
+    .stats-bar__item strong {
+      display: block;
+      font-size: 1.9rem; font-weight: 800;
+      color: var(--orange);
+    }
+    .stats-bar__item span { font-size: .875rem; color: rgba(255,255,255,.8); }
+
+    /* CTA section */
+    .cta-section {
+      background: linear-gradient(135deg, var(--blue-dark) 0%, #0d1e4f 100%);
+      border-radius: var(--radius-lg); padding: 60px 50px;
+      text-align: center; color: var(--white);
+    }
+    .cta-section h2 { font-size: 2rem; font-weight: 800; margin-bottom: 14px; }
+    .cta-section p { font-size: 1.05rem; color: rgba(255,255,255,.8); max-width: 520px; margin: 0 auto 32px; }
+    .cta-section .btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+    @media (max-width: 768px) {
+      .page-hero h1 { font-size: 1.8rem; }
+      .cat-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+      .cat-card { padding: 24px 16px; }
+      .stats-bar__grid { grid-template-columns: repeat(2, 1fr); }
+      .cta-section { padding: 40px 24px; }
+    }
+    @media (max-width: 480px) {
+      .cat-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===================== TOPBAR ===================== -->
+<div class="topbar">
+  <div class="container">
+    <div class="flex-between">
+      <div class="flex-gap">
+        <span><i class="fas fa-map-marker-alt"></i> Marché Colobane, Dakar</span>
+        <span class="topbar__sep" style="width:1px;height:14px;background:rgba(255,255,255,.3)"></span>
+        <span><i class="fas fa-clock"></i> Lun–Sam : 08h00 – 19h00</span>
+      </div>
+      <div class="flex-gap">
+        <a href="tel:+221772952093"><i class="fas fa-phone"></i> +221 77 295 20 93</a>
+        <span class="topbar__sep" style="width:1px;height:14px;background:rgba(255,255,255,.3)"></span>
+        <a href="./contact.html"><i class="fas fa-envelope"></i> Contact</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== HEADER ===================== -->
+<header class="header">
+  <div class="navbar">
+    <div class="container">
+      <button class="hamburger" id="hamburgerBtn" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <a href="../index.html" class="navbar__logo">
+        <img src="../assets/images/logo-jp.jpeg" alt="Jolof Papeterie Logo" loading="eager">
+        <div class="navbar__logo-text">
+          <span class="brand">Jolof Papeterie</span>
+          <span class="slogan">Qualité & Proximité</span>
+        </div>
+      </a>
+      <div class="navbar__search">
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="Rechercher un produit, une marque…" aria-label="Recherche">
+          <button onclick="handleSearch()" aria-label="Lancer la recherche"><i class="fas fa-search"></i></button>
+        </div>
+      </div>
+      <div class="navbar__actions">
+        <a href="./shop.html" class="nav-icon-btn"><i class="fas fa-store"></i><span>Boutique</span></a>
+        <button class="nav-icon-btn" id="cartToggle" aria-label="Panier">
+          <i class="fas fa-shopping-cart"></i><span>Panier</span>
+          <span class="badge" id="cartBadge">0</span>
+        </button>
+        <a href="https://wa.me/221772952093?text=Bonjour%20Jolof%20Papeterie%2C%20je%20souhaite%20passer%20une%20commande." target="_blank" class="nav-icon-btn btn-whatsapp-nav">
+          <i class="fab fa-whatsapp"></i><span>Commander</span>
+        </a>
+      </div>
+    </div>
+  </div>
+  <nav class="nav-menu" aria-label="Navigation principale">
+    <div class="container">
+      <div class="nav-menu__item"><a href="../index.html" class="nav-menu__link"><i class="fas fa-home"></i> Accueil</a></div>
+      <div class="nav-menu__item">
+        <a href="./shop.html" class="nav-menu__link">Boutique <i class="fas fa-chevron-down"></i></a>
+        <div class="dropdown">
+          <a href="./shop.html?cat=ecriture">Écriture & Stylos</a>
+          <a href="./shop.html?cat=cahiers">Cahiers & Papier</a>
+          <a href="./shop.html?cat=organisation">Organisation & Bureau</a>
+          <a href="./shop.html?cat=informatique">Bureautique Informatique</a>
+          <a href="./shop.html?cat=tampons">Tampons & Notes</a>
+          <a href="./shop.html?cat=sacs">Sacs & Cartables</a>
+          <a href="./shop.html">Voir tout le catalogue</a>
+        </div>
+      </div>
+      <div class="nav-menu__item"><a href="./categories.html" class="nav-menu__link active">Catégories</a></div>
+      <div class="nav-menu__item"><a href="./brands.html" class="nav-menu__link">Nos Marques</a></div>
+      <div class="nav-menu__item"><a href="./about.html" class="nav-menu__link">À Propos</a></div>
+      <div class="nav-menu__item"><a href="./blog.html" class="nav-menu__link">Conseils</a></div>
+      <div class="nav-menu__item"><a href="./contact.html" class="nav-menu__link">Contact</a></div>
+      <div class="nav-menu__item"><a href="./partners.html" class="nav-menu__link">Partenaires</a></div>
+      <div class="nav-menu__item nav-menu__promo" style="margin-left:auto">
+        <a href="./shop.html?sale=true" class="nav-menu__link"><i class="fas fa-tag"></i> Promotions</a>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu-overlay" id="mobileOverlay"></div>
+<div class="mobile-menu" id="mobileMenu">
+  <div class="mobile-menu__header">
+    <img src="../assets/images/logo-jp.jpeg" alt="Jolof Papeterie">
+    <button class="mobile-close" id="mobileClose"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="mobile-menu__search">
+    <input type="text" placeholder="Rechercher…" onkeyup="if(event.key==='Enter') handleSearch()">
+  </div>
+  <nav class="mobile-menu__nav">
+    <a href="../index.html"><i class="fas fa-home"></i> Accueil</a>
+    <a href="./shop.html"><i class="fas fa-store"></i> Boutique</a>
+    <a href="./categories.html" class="active"><i class="fas fa-th-large"></i> Catégories</a>
+    <a href="./brands.html"><i class="fas fa-award"></i> Nos Marques</a>
+    <a href="./about.html"><i class="fas fa-info-circle"></i> À Propos</a>
+    <a href="./blog.html"><i class="fas fa-blog"></i> Conseils</a>
+    <a href="./contact.html"><i class="fas fa-envelope"></i> Contact</a>
+    <a href="./faq.html"><i class="fas fa-question-circle"></i> FAQ</a>
+    <a href="./partners.html"><i class="fas fa-handshake"></i> Partenaires</a>
+    <a href="./shop.html?sale=true" style="color:var(--orange)"><i class="fas fa-tag"></i> Promotions</a>
+  </nav>
+  <div class="mobile-menu__footer">
+    <a href="tel:+221772952093" class="btn btn-secondary btn-block" style="margin-bottom:10px"><i class="fas fa-phone"></i> +221 77 295 20 93</a>
+    <a href="https://wa.me/221772952093" target="_blank" class="btn btn-whatsapp btn-block"><i class="fab fa-whatsapp"></i> Commander sur WhatsApp</a>
+  </div>
+</div>
+
+<!-- ===================== HERO ===================== -->
+<section class="page-hero">
+  <div class="container">
+    <div class="page-hero__breadcrumb">
+      <a href="../index.html">Accueil</a>
+      <span class="sep"><i class="fas fa-chevron-right"></i></span>
+      <span class="current">Catégories</span>
+    </div>
+    <h1>Toutes nos catégories</h1>
+    <p>Parcourez nos <span id="heroCatCount">10</span> familles de produits et trouvez exactement ce qu'il vous faut — stylos, cahiers, classeurs, consommables et bien plus.</p>
+  </div>
+</section>
+
+<!-- ===================== STATS BAR ===================== -->
+<div class="stats-bar">
+  <div class="container">
+    <div class="stats-bar__grid">
+      <div class="stats-bar__item"><strong id="statCatCount">10</strong><span>Catégories</span></div>
+      <div class="stats-bar__item"><strong>2000+</strong><span>Produits disponibles</span></div>
+      <div class="stats-bar__item"><strong>5</strong><span>Grandes marques</span></div>
+      <div class="stats-bar__item"><strong>100%</strong><span>Qualité garantie</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== CATEGORIES GRID ===================== -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-badge">Notre catalogue</span>
+      <h2>Explorer par catégorie</h2>
+      <p>Chaque catégorie regroupe des produits soigneusement sélectionnés auprès de grandes marques internationales.</p>
+    </div>
+
+    <div class="cat-grid" id="catGrid">
+      <!-- Chargé dynamiquement depuis l'API -->
+    </div>
+  </div>
+</section>
+<script>
+(async function() {
+  const colors = [
+    'linear-gradient(135deg,#1a2f7a,#2d4fa0)',
+    'linear-gradient(135deg,#0d6b3e,#1a9e5c)',
+    'linear-gradient(135deg,#f47920,#f5a623)',
+    'linear-gradient(135deg,#4a4a8a,#6b6bbb)',
+    'linear-gradient(135deg,#c0392b,#e74c3c)',
+    'linear-gradient(135deg,#7b3fa0,#9d5cbf)',
+    'linear-gradient(135deg,#16537e,#1a7cb8)',
+    'linear-gradient(135deg,#5d4037,#8d6e63)',
+    'linear-gradient(135deg,#263238,#455a64)',
+    'linear-gradient(135deg,#1a6b6b,#2a9d9d)',
+    'linear-gradient(135deg,#2e7d32,#43a047)',
+    'linear-gradient(135deg,#ad1457,#e91e63)',
+    'linear-gradient(135deg,#6a1b9a,#ab47bc)',
+    'linear-gradient(135deg,#0277bd,#29b6f6)',
+    'linear-gradient(135deg,#e65100,#ff9800)',
+  ];
+
+  const BASE = 'https://www.jolofpapeterie.com';
+
+  function imgUrl(p) {
+    if (!p) return '';
+    return p.startsWith('http') ? p : BASE + p;
+  }
+
+  try {
+    // Charger catégories et produits en parallèle
+    const [catResp, prodResp] = await Promise.all([
+      fetch(BASE + '/api/categories'),
+      fetch(BASE + '/api/products?limit=300&sort=newest')
+    ]);
+    const cats  = ((await catResp.json()).data || []).filter(c => c.isActive !== false && c.name && c.name.toUpperCase() !== 'INDEFINI');
+    const prods = (await prodResp.json()).data || [];
+
+    // Grouper les images produits par slug (jusqu'à 2 extras pour la mini-strip)
+    const imgMap = {};
+    prods.forEach(p => {
+      const slug = p.category?.slug;
+      if (!slug || !p.mainImage) return;
+      if (!imgMap[slug]) imgMap[slug] = [];
+      if (imgMap[slug].length < 3) imgMap[slug].push(imgUrl(p.mainImage));
+    });
+
+    const grid = document.getElementById('catGrid');
+    if (!grid || !cats.length) return;
+
+    grid.innerHTML = cats.map((c, i) => {
+      // Image héro : d'abord l'image catégorie définie, sinon premier produit
+      const heroSrc = c.image
+        ? (c.image.startsWith('http') ? c.image : BASE + c.image)
+        : (imgMap[c.slug]?.[0] || '');
+
+      const heroTag = heroSrc
+        ? `<img src="${heroSrc}" alt="${c.name}" loading="lazy" onerror="this.style.display='none'">`
+        : '';
+
+      // Mini strip : photos produits supplémentaires (excluant le héro si c'est un produit)
+      const stripPhotos = c.image
+        ? (imgMap[c.slug] || []).slice(0, 2)          // si on a une héro catégorie, montrer 2 produits
+        : (imgMap[c.slug] || []).slice(1, 3);          // sinon sauter la première déjà utilisée
+
+      const strip = stripPhotos.length > 0
+        ? `<div class="cat-card__photos">
+             ${stripPhotos.map(u =>
+               `<img src="${u}" alt="" loading="lazy" onerror="this.style.display='none'">`
+             ).join('')}
+           </div>`
+        : '';
+
+      return `
+      <a href="./shop.html?cat=${c.slug}" class="cat-card cat-reveal" style="transition-delay:${i * 70}ms">
+        <div class="cat-card__img" style="background:${colors[i % colors.length]}">
+          ${heroTag}
+          <div class="cat-card__img-overlay"></div>
+          <div class="cat-card__icon"><i class="${c.icon || 'fas fa-box'}"></i></div>
+          ${strip}
+        </div>
+        <div class="cat-card__body">
+          <div class="cat-card__name">${c.name}</div>
+          <div class="cat-card__desc">${c.description || 'Decouvrez notre selection de produits.'}</div>
+          <span class="cat-card__link">Voir les produits <i class="fas fa-arrow-right"></i></span>
+        </div>
+      </a>`;
+    }).join('');
+
+    // Animation staggered au scroll
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    grid.querySelectorAll('.cat-reveal').forEach(el => observer.observe(el));
+
+    // Compteur catégories dynamique (exclut INDEFINI déjà filtré)
+    const sc = document.getElementById('statCatCount');
+    if (sc) sc.textContent = cats.length;
+    const hc = document.getElementById('heroCatCount');
+    if (hc) hc.textContent = cats.length;
+
+  } catch(e) {}
+})();
+</script>
+
+<!-- ===================== CTA ===================== -->
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="cta-section">
+      <h2>Vous ne trouvez pas ce que vous cherchez ?</h2>
+      <p>Contactez-nous directement sur WhatsApp — nous trouverons le produit qu'il vous faut parmi nos 2000+ références.</p>
+      <div class="btns">
+        <a href="./shop.html" class="btn btn-primary"><i class="fas fa-store"></i> Voir tout le catalogue</a>
+        <a href="https://wa.me/221772952093?text=Bonjour%20Jolof%20Papeterie%2C%20je%20cherche%20un%20produit%20sp%C3%A9cifique." target="_blank" class="btn btn-whatsapp"><i class="fab fa-whatsapp"></i> Commander sur WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <div class="logo">
+          <img src="../assets/images/logo-jp.jpeg" alt="Jolof Papeterie">
+          <div class="logo-text"><div class="name">Jolof Papeterie</div><div class="sub">Qualité & Proximité</div></div>
+        </div>
+        <p>Votre spécialiste en fournitures scolaires, matériel de bureau et consommables informatiques à Dakar.</p>
+        <div class="footer__social">
+          <a href="#" class="social-btn" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="https://wa.me/221772952093" target="_blank" class="social-btn" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="footer__col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="../index.html"><i class="fas fa-chevron-right"></i> Accueil</a></li>
+          <li><a href="./shop.html"><i class="fas fa-chevron-right"></i> Boutique</a></li>
+          <li><a href="./categories.html"><i class="fas fa-chevron-right"></i> Catégories</a></li>
+          <li><a href="./brands.html"><i class="fas fa-chevron-right"></i> Nos Marques</a></li>
+          <li><a href="./about.html"><i class="fas fa-chevron-right"></i> À Propos</a></li>
+          <li><a href="./contact.html"><i class="fas fa-chevron-right"></i> Contact</a></li>
+          <li><a href="./faq.html"><i class="fas fa-chevron-right"></i> FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Catégories</h4>
+        <ul>
+          <li><a href="./shop.html?cat=ecriture"><i class="fas fa-chevron-right"></i> Écriture</a></li>
+          <li><a href="./shop.html?cat=cahiers"><i class="fas fa-chevron-right"></i> Cahiers & Papier</a></li>
+          <li><a href="./shop.html?cat=organisation"><i class="fas fa-chevron-right"></i> Organisation</a></li>
+          <li><a href="./shop.html?cat=informatique"><i class="fas fa-chevron-right"></i> Bureautique</a></li>
+          <li><a href="./shop.html?cat=surligneurs"><i class="fas fa-chevron-right"></i> Surligneurs</a></li>
+          <li><a href="./shop.html?cat=accessoires"><i class="fas fa-chevron-right"></i> Accessoires</a></li>
+          <li><a href="./shop.html?cat=tampons"><i class="fas fa-chevron-right"></i> Tampons</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Contactez-nous</h4>
+        <div class="footer__contact-item"><i class="fas fa-map-marker-alt"></i><p>Marché Colobane, Dakar, Sénégal</p></div>
+        <div class="footer__contact-item"><i class="fas fa-phone"></i><p><a href="tel:+221772952093">+221 77 295 20 93</a></p></div>
+        <div class="footer__contact-item"><i class="fab fa-whatsapp"></i><p><a href="https://wa.me/221772952093" target="_blank">Commander sur WhatsApp</a></p></div>
+        <div class="footer__contact-item"><i class="fas fa-clock"></i><p>Lun–Sam : 08h00 – 19h00</p></div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>&copy; 2024 Jolof Papeterie. Tous droits réservés.</p>
+      <div style="display:flex;gap:20px;flex-wrap:wrap">
+        <a href="#">Mentions légales</a>
+        <a href="#">Confidentialité</a>
+      </div>
+      <p>Conçu avec <i class="fas fa-heart" style="color:var(--orange)"></i> à Dakar, Sénégal</p>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp Float -->
+<a href="https://wa.me/221772952093?text=Bonjour%20Jolof%20Papeterie%2C%20je%20souhaite%20avoir%20des%20informations." target="_blank" class="whatsapp-float" aria-label="WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+  <span class="whatsapp-tooltip">Commander sur WhatsApp</span>
+</a>
+
+<button class="scroll-top" id="scrollTop" aria-label="Retour en haut"><i class="fas fa-chevron-up"></i></button>
+
+<!-- Cart -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-sidebar__header">
+    <h3><i class="fas fa-shopping-cart"></i> Mon Panier</h3>
+    <button class="cart-close" onclick="closeCart()"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="cart-sidebar__items" id="cartItems">
+    <div class="cart-empty"><i class="fas fa-shopping-cart"></i><p>Votre panier est vide</p><a href="./shop.html" class="btn btn-primary btn-sm">Découvrir la boutique</a></div>
+  </div>
+  <div class="cart-sidebar__footer" id="cartFooter" style="display:none">
+    <div class="cart-total"><span>Total</span><strong id="cartTotal">0 FCFA</strong></div>
+    <a href="./cart.html" class="btn btn-primary btn-block" style="margin-bottom:10px">Voir le panier</a>
+    <a href="./checkout.html" class="btn btn-whatsapp btn-block">Commander sur WhatsApp</a>
+  </div>
+</div>
+
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav" id="bottomNav">
+  <a href="../index.html" class="bottom-nav__item" data-page="home"><i class="fas fa-home"></i><span>Accueil</span></a>
+  <a href="./shop.html" class="bottom-nav__item" data-page="shop"><i class="fas fa-store"></i><span>Boutique</span></a>
+  <a href="./cart.html" class="bottom-nav__item" data-page="cart"><i class="fas fa-shopping-cart"></i><span>Panier</span><span class="bottom-nav__badge" id="bnCartBadge"></span></a>
+  <button class="bottom-nav__item" onclick="document.getElementById('searchInput')?.focus();window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-search"></i><span>Chercher</span></button>
+  <button class="bottom-nav__item" onclick="openMobileMenu()"><i class="fas fa-bars"></i><span>Menu</span></button>
+</nav>
+<script src="../assets/js/main.js?v=20260623"></script>
+<script src="../assets/js/chatbot.js"></script>
+</body>
+</html>
+

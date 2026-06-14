@@ -1,0 +1,38 @@
+# ───── Dépendances ─────
+node_modules/
+**/node_modules/
+
+# ───── Secrets & environnement ─────
+.env
+**/.env
+*.key
+*.pem
+*.crt
+
+# ───── Médias volumineux (servis depuis le serveur) ─────
+backend/uploads/
+uploads/
+
+# ───── Sauvegardes locales ─────
+*_old_*/
+*.bak
+*.bak2
+*.old
+
+# ───── Scripts de déploiement (contiennent des identifiants — NE PAS committer) ─────
+*.py
+*.sh
+assign_cat_images.js
+check_all.js
+check_products.js
+fix_mainimage.js
+
+# ───── OS / éditeurs ─────
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+
+# ───── Claude / outils ─────
+.claude/

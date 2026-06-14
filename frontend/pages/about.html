@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>À Propos – Jolof Papeterie | Notre histoire & notre mission</title>
+  <meta name="description" content="Découvrez l'histoire de Jolof Papeterie, notre mission, nos valeurs et notre équipe passionnée au service de la papeterie de qualité à Dakar, Sénégal.">
+  <meta name="keywords" content="à propos Jolof Papeterie, histoire papeterie Dakar, mission papeterie Sénégal">
+  <meta name="author" content="Jolof Papeterie">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="À Propos – Jolof Papeterie">
+  <meta property="og:description" content="Notre histoire, notre mission et notre passion pour la papeterie de qualité à Dakar.">
+  <meta property="og:url" content="https://www.jolofpapeterie.com/pages/about.html">
+  <meta property="og:image" content="https://www.jolofpapeterie.com/assets/images/logo-jp.jpeg">
+  <meta property="og:locale" content="fr_SN">
+  <meta property="og:site_name" content="Jolof Papeterie">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://www.jolofpapeterie.com/pages/about.html">
+  <link rel="alternate" hreflang="fr-SN" href="https://www.jolofpapeterie.com/pages/about.html">
+
+  <!-- Schema.org – Organization -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Jolof Papeterie",
+    "alternateName": "Jolof Papeterie Dakar",
+    "url": "https://www.jolofpapeterie.com",
+    "logo": "https://www.jolofpapeterie.com/assets/images/logo-jp.jpeg",
+    "telephone": "+221772952093",
+    "email": "elhadji.gueye@jolofpapeterie.com",
+    "foundingDate": "2019",
+    "foundingLocation": {
+      "@type": "Place",
+      "name": "Dakar, Sénégal"
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Marché Colobane",
+      "addressLocality": "Dakar",
+      "addressRegion": "Dakar",
+      "addressCountry": "SN"
+    },
+    "description": "Jolof Papeterie est votre spécialiste en fournitures scolaires, matériel de bureau et consommables informatiques à Dakar, Sénégal.",
+    "areaServed": "Dakar, Sénégal",
+    "sameAs": [
+      "https://wa.me/221772952093"
+    ]
+  }
+  </script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="../assets/css/main.css?v=20260623">
+  <link rel="stylesheet" href="../assets/css/premium.css">
+
+  <style>
+    /* Page Hero */
+    .page-hero {
+      background: linear-gradient(135deg, var(--blue-dark) 0%, #0d1e4f 100%);
+      padding: 80px 0 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    .page-hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -10%;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(244,121,32,.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .page-hero__breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: .85rem;
+      color: rgba(255,255,255,.6);
+      margin-bottom: 20px;
+    }
+    .page-hero__breadcrumb a { color: rgba(255,255,255,.6); text-decoration: none; }
+    .page-hero__breadcrumb a:hover { color: var(--orange); }
+    .page-hero__breadcrumb .sep { color: rgba(255,255,255,.3); }
+    .page-hero__breadcrumb .current { color: var(--orange); }
+    .page-hero h1 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 16px;
+    }
+    .page-hero p {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,.8);
+      max-width: 600px;
+      line-height: 1.7;
+    }
+
+    /* Values */
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .value-card {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: 36px 28px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      border-top: 4px solid var(--orange);
+      transition: var(--transition);
+    }
+    .value-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+    .value-card__icon {
+      width: 68px; height: 68px; border-radius: 50%;
+      background: linear-gradient(135deg, rgba(244,121,32,.12), rgba(26,47,122,.08));
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 1.6rem; color: var(--orange);
+    }
+    .value-card h3 { font-size: 1.05rem; font-weight: 700; color: var(--blue-dark); margin-bottom: 10px; }
+    .value-card p { font-size: .875rem; color: var(--gray-600); line-height: 1.65; }
+
+    /* Team */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+    .team-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 40px 28px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+    .team-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .team-avatar {
+      width: 90px; height: 90px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 1.8rem; font-weight: 800; color: var(--white);
+    }
+    .team-avatar.blue { background: linear-gradient(135deg, var(--blue-dark), #2d4fa0); }
+    .team-avatar.orange { background: linear-gradient(135deg, var(--orange), #f5a623); }
+    .team-avatar.teal { background: linear-gradient(135deg, #0097a7, #00c9d4); }
+    .team-card h3 { font-size: 1.05rem; font-weight: 700; color: var(--gray-800); margin-bottom: 6px; }
+    .team-card .role { font-size: .85rem; color: var(--orange); font-weight: 600; margin-bottom: 12px; }
+    .team-card p { font-size: .875rem; color: var(--gray-600); line-height: 1.6; }
+
+    /* Timeline */
+    .timeline { position: relative; max-width: 760px; margin: 0 auto; padding: 20px 0; }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0; bottom: 0;
+      width: 2px;
+      background: var(--gray-200);
+      transform: translateX(-50%);
+    }
+    .timeline-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 32px;
+      margin-bottom: 48px;
+      position: relative;
+    }
+    .timeline-item:nth-child(even) { flex-direction: row-reverse; }
+    .timeline-item:nth-child(even) .timeline-content { text-align: right; }
+    .timeline-dot {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--orange);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--white); font-weight: 800; font-size: .85rem;
+      box-shadow: 0 0 0 6px rgba(244,121,32,.15);
+      z-index: 1;
+    }
+    .timeline-content {
+      width: calc(50% - 44px);
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: 24px 28px;
+      box-shadow: var(--shadow-sm);
+    }
+    .timeline-year { font-size: .8rem; color: var(--orange); font-weight: 700; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 8px; }
+    .timeline-content h3 { font-size: 1rem; font-weight: 700; color: var(--blue-dark); margin-bottom: 8px; }
+    .timeline-content p { font-size: .875rem; color: var(--gray-600); line-height: 1.6; }
+
+    /* Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 28px;
+    }
+    .stat-card {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: 36px 20px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      border-bottom: 4px solid var(--blue-dark);
+    }
+    .stat-card__icon { font-size: 2.2rem; color: var(--orange); margin-bottom: 16px; }
+    .stat-card__num { font-size: 2.4rem; font-weight: 800; color: var(--blue-dark); margin-bottom: 8px; }
+    .stat-card__label { font-size: .875rem; color: var(--gray-600); font-weight: 500; }
+
+    /* CTA */
+    .cta-section {
+      background: linear-gradient(135deg, var(--blue-dark) 0%, #0d1e4f 100%);
+      border-radius: var(--radius-lg);
+      padding: 60px 50px;
+      text-align: center;
+      color: var(--white);
+    }
+    .cta-section h2 { font-size: 2rem; font-weight: 800; margin-bottom: 16px; }
+    .cta-section p { font-size: 1.05rem; color: rgba(255,255,255,.8); max-width: 520px; margin: 0 auto 32px; }
+    .cta-section .btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+    @media (max-width: 992px) {
+      .values-grid { grid-template-columns: repeat(2, 1fr); }
+      .team-grid { grid-template-columns: repeat(2, 1fr); }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .values-grid { grid-template-columns: 1fr; }
+      .team-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .timeline::before { left: 20px; }
+      .timeline-item { flex-direction: column !important; padding-left: 56px; }
+      .timeline-item .timeline-content { width: 100%; text-align: left !important; }
+      .timeline-dot { left: 20px; }
+      .cta-section { padding: 40px 24px; }
+    }
+    @media (max-width: 480px) {
+      .stats-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===================== TOPBAR ===================== -->
+<div class="topbar">
+  <div class="container">
+    <div class="flex-between">
+      <div class="flex-gap">
+        <span><i class="fas fa-map-marker-alt"></i> Marché Colobane, Dakar</span>
+        <span class="topbar__sep" style="width:1px;height:14px;background:rgba(255,255,255,.3)"></span>
+        <span><i class="fas fa-clock"></i> Lun–Sam : 08h00 – 19h00</span>
+      </div>
+      <div class="flex-gap">
+        <a href="tel:+221772952093"><i class="fas fa-phone"></i> +221 77 295 20 93</a>
+        <span class="topbar__sep" style="width:1px;height:14px;background:rgba(255,255,255,.3)"></span>
+        <a href="./contact.html"><i class="fas fa-envelope"></i> Contact</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== HEADER ===================== -->
+<header class="header">
+  <div class="navbar">
+    <div class="container">
+      <button class="hamburger" id="hamburgerBtn" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <a href="../index.html" class="navbar__logo">
+        <img src="../assets/images/logo-jp.jpeg" alt="Jolof Papeterie Logo" loading="eager">
+        <div class="navbar__logo-text">
+          <span class="brand">Jolof Papeterie</span>
+          <span class="slogan">Qualité & Proximité</span>
+        </div>
+      </a>
+      <div class="navbar__search">
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="Rechercher un produit, une marque…" aria-label="Recherche">
+          <button onclick="handleSearch()" aria-label="Lancer la recherche"><i class="fas fa-search"></i></button>
+        </div>
+      </div>
+      <div class="navbar__actions">
+        <a href="./shop.html" class="nav-icon-btn">
+          <i class="fas fa-store"></i>
+          <span>Boutique</span>
+        </a>
+        <button class="nav-icon-btn" id="cartToggle" aria-label="Panier">
+          <i class="fas fa-shopping-cart"></i>
+          <span>Panier</span>
+          <span class="badge" id="cartBadge">0</span>
+        </button>
+        <a href="https://wa.me/221772952093?text=Bonjour%20Jolof%20Papeterie%2C%20je%20souhaite%20passer%20une%20commande." target="_blank" class="nav-icon-btn btn-whatsapp-nav">
+          <i class="fab fa-whatsapp"></i>
+          <span>Commander</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Nav Menu -->
+  <nav class="nav-menu" aria-label="Navigation principale">
+    <div class="container">
+      <div class="nav-menu__item">
+        <a href="../index.html" class="nav-menu__link"><i class="fas fa-home"></i> Accueil</a>
+      </div>
+      <div class="nav-menu__item">
+        <a href="./shop.html" class="nav-menu__link">Boutique <i class="fas fa-chevron-down"></i></a>
+        <div class="dropdown">
+          <a href="./shop.html?cat=ecriture">Écriture & Stylos</a>
+          <a href="./shop.html?cat=cahiers">Cahiers & Papier</a>
+          <a href="./shop.html?cat=organisation">Organisation & Bureau</a>
+          <a href="./shop.html?cat=informatique">Bureautique Informatique</a>
+          <a href="./shop.html?cat=tampons">Tampons & Notes</a>
+          <a href="./shop.html?cat=sacs">Sacs & Cartables</a>
+          <a href="./shop.html">Voir tout le catalogue</a>
+        </div>
+      </div>
+      <div class="nav-menu__item">
+        <a href="./categories.html" class="nav-menu__link">Catégories</a>
+      </div>
+      <div class="nav-menu__item">
+        <a href="./brands.html" class="nav-menu__link">Nos Marques</a>
+      </div>
+      <div class="nav-menu__item">
+        <a href="./about.html" class="nav-menu__link active">À Propos</a>
+      </div>
+      <div class="nav-menu__item">
+        <a href="./blog.html" class="nav-menu__link">Conseils</a>
+      </div>
+      <div class="nav-menu__item">
+        <a href="./contact.html" class="nav-menu__link">Contact</a>
+      </div>
+      <div class="nav-menu__item">
+        <a href="./partners.html" class="nav-menu__link">Partenaires</a>
+      </div>
+      <div class="nav-menu__item nav-menu__promo" style="margin-left:auto">
+        <a href="./shop.html?sale=true" class="nav-menu__link"><i class="fas fa-tag"></i> Promotions</a>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<!-- ===================== MOBILE MENU ===================== -->
+<div class="mobile-menu-overlay" id="mobileOverlay"></div>
+<div class="mobile-menu" id="mobileMenu">
+  <div class="mobile-menu__header">
+    <img src="../assets/images/logo-jp.jpeg" alt="Jolof Papeterie">
+    <button class="mobile-close" id="mobileClose"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="mobile-menu__search">
+    <input type="text" placeholder="Rechercher…" onkeyup="if(event.key==='Enter') handleSearch()">
+  </div>
+  <nav class="mobile-menu__nav">
+    <a href="../index.html"><i class="fas fa-home"></i> Accueil</a>
+    <a href="./shop.html"><i class="fas fa-store"></i> Boutique</a>
+    <a href="./categories.html"><i class="fas fa-th-large"></i> Catégories</a>
+    <a href="./brands.html"><i class="fas fa-award"></i> Nos Marques</a>
+    <a href="./about.html" class="active"><i class="fas fa-info-circle"></i> À Propos</a>
+    <a href="./blog.html"><i class="fas fa-blog"></i> Conseils</a>
+    <a href="./contact.html"><i class="fas fa-envelope"></i> Contact</a>
+    <a href="./faq.html"><i class="fas fa-question-circle"></i> FAQ</a>
+    <a href="./partners.html"><i class="fas fa-handshake"></i> Partenaires</a>
+    <a href="./shop.html?sale=true" style="color:var(--orange)"><i class="fas fa-tag"></i> Promotions</a>
+  </nav>
+  <div class="mobile-menu__footer">
+    <a href="tel:+221772952093" class="btn btn-secondary btn-block" style="margin-bottom:10px"><i class="fas fa-phone"></i> +221 77 295 20 93</a>
+    <a href="https://wa.me/221772952093" target="_blank" class="btn btn-whatsapp btn-block"><i class="fab fa-whatsapp"></i> Commander sur WhatsApp</a>
+  </div>
+</div>
+
+<!-- ===================== PAGE HERO ===================== -->
+<section class="page-hero">
+  <div class="container">
+    <div class="page-hero__breadcrumb">
+      <a href="../index.html">Accueil</a>
+      <span class="sep"><i class="fas fa-chevron-right"></i></span>
+      <span class="current">À Propos</span>
+    </div>
+    <h1>Notre histoire, notre passion</h1>
+    <p>Depuis notre création, Jolof Papeterie s'est donnée pour mission de faciliter l'accès à des produits de papeterie de qualité, toute l'année, à des prix accessibles à Dakar.</p>
+  </div>
+</section>
+
+<!-- ===================== MISSION ===================== -->
+<section class="section">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center">
+      <div>
+        <span class="section-badge">Notre mission</span>
+        <h2 style="text-align:left;margin-bottom:20px">Née d'un constat, animée par une passion</h2>
+        <p style="color:var(--gray-700);line-height:1.8;margin-bottom:20px">
+          Jolof Papeterie est née d'un constat simple mais préoccupant : l'accès aux produits de papeterie abordables et de qualité reste un véritable défi pour de nombreux élèves, étudiants, enseignants et professionnels à Dakar et dans tout le Sénégal.
+        </p>
+        <p style="color:var(--gray-700);line-height:1.8;margin-bottom:20px">
+          Trop souvent, au moment des rentrées scolaires ou lors de besoins professionnels urgents, les fournitures manquent, les prix s'envolent ou la qualité laisse à désirer. C'est pour répondre à ce défi que Jolof Papeterie a vu le jour : offrir une alternative fiable, permanente et de qualité.
+        </p>
+        <p style="color:var(--gray-700);line-height:1.8;margin-bottom:32px">
+          Notre engagement est simple : mettre à la disposition de nos clients des produits de grandes marques internationales — SCHNEIDER, CLAIREFONTAINE, EXACOMPTA, ARMOR, FELLOWES — à des prix compétitifs, avec un service client attentionné et une disponibilité tout au long de l'année.
+        </p>
+        <div style="display:flex;gap:14px;flex-wrap:wrap">
+          <a href="./shop.html" class="btn btn-primary"><i class="fas fa-shopping-bag"></i> Découvrir la boutique</a>
+          <a href="./contact.html" class="btn btn-outline"><i class="fas fa-envelope"></i> Nous contacter</a>
+        </div>
+      </div>
+      <div style="background:linear-gradient(135deg,#f0f4ff 0%,#fff7f0 100%);border-radius:var(--radius-lg);padding:50px 40px;text-align:center">
+        <img src="../assets/images/logo-jp.jpeg" alt="Jolof Papeterie" style="max-width:220px;border-radius:var(--radius-md);box-shadow:var(--shadow-lg);margin-bottom:28px">
+        <blockquote style="font-size:1.05rem;font-style:italic;color:var(--gray-700);line-height:1.7;border-left:4px solid var(--orange);padding-left:20px;text-align:left;margin:0">
+          "Faciliter l'accès à des produits de papeterie de qualité, toute l'année."
+        </blockquote>
+        <p style="font-size:.85rem;color:var(--gray-500);margin-top:14px;text-align:left">— Le fondateur de Jolof Papeterie</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== VALEURS ===================== -->
+<section class="section" style="background:var(--gray-100)">
+  <div class="container">
+    <span class="section-badge">Ce qui nous guide</span>
+    <h2 class="section-title">Nos valeurs fondamentales</h2>
+    <p class="section-subtitle">Chaque décision, chaque produit, chaque interaction avec nos clients est guidée par ces six valeurs fondamentales.</p>
+    <div class="values-grid">
+      <div class="value-card">
+        <div class="value-card__icon"><i class="fas fa-medal"></i></div>
+        <h3>Qualité</h3>
+        <p>Nous ne proposons que des produits de marques reconnues et certifiées. Chaque article est sélectionné pour répondre aux standards les plus exigeants.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-card__icon"><i class="fas fa-map-marker-alt"></i></div>
+        <h3>Proximité</h3>
+        <p>Installés au cœur de Dakar, au Marché Colobane, nous sommes proches de nos clients. Votre satisfaction est notre raison d'être au quotidien.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-card__icon"><i class="fas fa-tags"></i></div>
+        <h3>Accessibilité</h3>
+        <p>La qualité ne devrait pas être un luxe. Nous travaillons sans relâche pour vous proposer des prix justes et accessibles à tous les budgets.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-card__icon"><i class="fas fa-headset"></i></div>
+        <h3>Conseil</h3>
+        <p>Notre équipe est formée pour vous guider dans vos choix. Nous écoutons vos besoins et vous proposons les solutions les plus adaptées.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-card__icon"><i class="fas fa-calendar-check"></i></div>
+        <h3>Disponibilité</h3>
+        <p>Pas de rupture de stock lors des rentrées scolaires. Nos produits sont disponibles toute l'année, dans les quantités dont vous avez besoin.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-card__icon"><i class="fas fa-handshake"></i></div>
+        <h3>Confiance</h3>
+        <p>La confiance se construit dans le temps. Nous tenons nos engagements, respectons nos délais et maintenons une transparence totale avec nos clients.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ÉQUIPE ===================== -->
+<section class="section">
+  <div class="container">
+    <span class="section-badge">Les visages de Jolof</span>
+    <h2 class="section-title">Notre équipe</h2>
+    <p class="section-subtitle">Une équipe passionnée, engagée et dévouée à vous offrir le meilleur service chaque jour.</p>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-avatar blue">EG</div>
+        <h3>El Hadji GUEYE</h3>
+        <div class="role">Fondateur & Directeur Général</div>
+        <p>Avec plus de 10 ans d'expérience dans la distribution de fournitures, El Hadji a fondé Jolof Papeterie avec la vision de rendre la qualité accessible à tous les Sénégalais.</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar orange">AG</div>
+        <h3>Adama GUEYE</h3>
+        <div class="role">Responsable des ventes & Clientèle</div>
+        <p>Adama veille à ce que chaque client reçoive un accueil chaleureux et un conseil personnalisé. Son sens du service et sa connaissance des produits font la différence.</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar teal">BG</div>
+        <h3>Babacar GUEYE</h3>
+        <div class="role">Logistique & Livraison</div>
+        <p>Babacar coordonne les approvisionnements et les livraisons avec rigueur et efficacité. Grâce à lui, vos commandes arrivent toujours dans les meilleurs délais.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TIMELINE ===================== -->
+<section class="section" style="background:var(--gray-100)">
+  <div class="container">
+    <span class="section-badge">Notre parcours</span>
+    <h2 class="section-title">Les grandes étapes de Jolof Papeterie</h2>
+    <p class="section-subtitle">De l'idée à la réalité, notre parcours témoigne d'une croissance portée par la passion et la confiance de nos clients.</p>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot">1</div>
+        <div class="timeline-content">
+          <div class="timeline-year">2019 – Les débuts</div>
+          <h3>La création de Jolof Papeterie</h3>
+          <p>Face aux difficultés d'approvisionnement en fournitures de qualité à Dakar, El Hadji GUEYE décide de créer Jolof Papeterie au Marché Colobane. Une petite boutique, mais une grande ambition.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot">2</div>
+        <div class="timeline-content">
+          <div class="timeline-year">2020 – Les premiers partenariats</div>
+          <h3>Marques SCHNEIDER & CLAIREFONTAINE</h3>
+          <p>Jolof Papeterie signe ses premiers accords de distribution officielle avec SCHNEIDER et CLAIREFONTAINE, deux références mondiales de la papeterie. La qualité premium devient notre signature.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot">3</div>
+        <div class="timeline-content">
+          <div class="timeline-year">2022 – L'expansion du catalogue</div>
+          <h3>EXACOMPTA, ARMOR & FELLOWES</h3>
+          <p>Trois nouvelles marques rejoignent notre portefeuille : EXACOMPTA pour l'organisation, ARMOR pour les consommables informatiques et FELLOWES pour le matériel de bureau ergonomique. 2000+ produits disponibles.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot">4</div>
+        <div class="timeline-content">
+          <div class="timeline-year">2024 – Le numérique</div>
+          <h3>Lancement de la boutique en ligne</h3>
+          <p>Jolof Papeterie franchit une nouvelle étape avec le lancement de www.jolofpapeterie.com. Nos clients peuvent désormais commander en ligne, via WhatsApp ou directement en boutique, 7j/7.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CHIFFRES ===================== -->
+<section class="section">
+  <div class="container">
+    <span class="section-badge">En chiffres</span>
+    <h2 class="section-title">Jolof Papeterie, c'est aussi…</h2>
+    <p class="section-subtitle">Des chiffres qui témoignent de notre engagement envers la qualité et la satisfaction de nos clients.</p>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-card__icon"><i class="fas fa-box-open"></i></div>
+        <div class="stat-card__num">2000+</div>
+        <div class="stat-card__label">Produits disponibles</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card__icon"><i class="fas fa-award"></i></div>
+        <div class="stat-card__num">5</div>
+        <div class="stat-card__label">Grandes marques partenaires</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card__icon"><i class="fas fa-certificate"></i></div>
+        <div class="stat-card__num">100%</div>
+        <div class="stat-card__label">Produits certifiés</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card__icon"><i class="fas fa-shipping-fast"></i></div>
+        <div class="stat-card__num">24–48h</div>
+        <div class="stat-card__label">Délai de livraison</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CTA FINAL ===================== -->
+<section class="section-sm">
+  <div class="container">
+    <div class="cta-section">
+      <span class="section-badge" style="background:rgba(244,121,32,.25);color:#f5a623;margin-bottom:16px">Passez à l'action</span>
+      <h2>Prêt à découvrir notre catalogue ?</h2>
+      <p>Explorez plus de 2000 produits de qualité ou contactez-nous pour un conseil personnalisé. Jolof Papeterie est là pour vous.</p>
+      <div class="btns">
+        <a href="./shop.html" class="btn btn-primary btn-lg"><i class="fas fa-shopping-bag"></i> Voir la boutique</a>
+        <a href="./contact.html" class="btn btn-outline-white btn-lg"><i class="fas fa-envelope"></i> Nous contacter</a>
+        <a href="https://wa.me/221772952093?text=Bonjour%20Jolof%20Papeterie%2C%20je%20souhaite%20commander." target="_blank" class="btn btn-whatsapp btn-lg"><i class="fab fa-whatsapp"></i> Commander sur WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <div class="logo">
+          <img src="../assets/images/logo-jp.jpeg" alt="Jolof Papeterie">
+          <div class="logo-text">
+            <div class="name">Jolof Papeterie</div>
+            <div class="sub">Qualité & Proximité</div>
+          </div>
+        </div>
+        <p>Votre spécialiste en fournitures scolaires, matériel de bureau et consommables informatiques à Dakar. Des produits de qualité, disponibles toute l'année.</p>
+        <div class="footer__social">
+          <a href="#" class="social-btn" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="https://wa.me/221772952093" target="_blank" class="social-btn" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+          <a href="#" class="social-btn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+
+      <div class="footer__col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="../index.html"><i class="fas fa-chevron-right"></i> Accueil</a></li>
+          <li><a href="./shop.html"><i class="fas fa-chevron-right"></i> Boutique</a></li>
+          <li><a href="./categories.html"><i class="fas fa-chevron-right"></i> Catégories</a></li>
+          <li><a href="./brands.html"><i class="fas fa-chevron-right"></i> Nos Marques</a></li>
+          <li><a href="./about.html"><i class="fas fa-chevron-right"></i> À Propos</a></li>
+          <li><a href="./blog.html"><i class="fas fa-chevron-right"></i> Conseils</a></li>
+          <li><a href="./contact.html"><i class="fas fa-chevron-right"></i> Contact</a></li>
+          <li><a href="./faq.html"><i class="fas fa-chevron-right"></i> FAQ</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h4>Catégories</h4>
+        <ul>
+          <li><a href="./shop.html?cat=ecriture"><i class="fas fa-chevron-right"></i> Écriture</a></li>
+          <li><a href="./shop.html?cat=cahiers"><i class="fas fa-chevron-right"></i> Cahiers & Papier</a></li>
+          <li><a href="./shop.html?cat=organisation"><i class="fas fa-chevron-right"></i> Organisation</a></li>
+          <li><a href="./shop.html?cat=informatique"><i class="fas fa-chevron-right"></i> Bureautique</a></li>
+          <li><a href="./shop.html?cat=surligneurs"><i class="fas fa-chevron-right"></i> Surligneurs</a></li>
+          <li><a href="./shop.html?cat=accessoires"><i class="fas fa-chevron-right"></i> Accessoires</a></li>
+          <li><a href="./shop.html?cat=tampons"><i class="fas fa-chevron-right"></i> Tampons</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h4>Contactez-nous</h4>
+        <div class="footer__contact-item">
+          <i class="fas fa-map-marker-alt"></i>
+          <p>Marché Colobane, Dakar, Sénégal</p>
+        </div>
+        <div class="footer__contact-item">
+          <i class="fas fa-phone"></i>
+          <p><a href="tel:+221772952093">+221 77 295 20 93</a></p>
+        </div>
+        <div class="footer__contact-item">
+          <i class="fab fa-whatsapp"></i>
+          <p><a href="https://wa.me/221772952093" target="_blank">Commander sur WhatsApp</a></p>
+        </div>
+        <div class="footer__contact-item">
+          <i class="fas fa-clock"></i>
+          <p>Lun–Sam : 08h00 – 19h00</p>
+        </div>
+        <div class="footer__contact-item">
+          <i class="fas fa-globe"></i>
+          <p><a href="https://www.jolofpapeterie.com" target="_blank">www.jolofpapeterie.com</a></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <p>&copy; 2024 Jolof Papeterie. Tous droits réservés.</p>
+      <div style="display:flex;gap:20px;flex-wrap:wrap">
+        <a href="./mentions-legales.html">Mentions légales</a>
+        <a href="./politique-confidentialite.html">Confidentialité</a>
+        <a href="./cgv.html">CGV</a>
+      </div>
+      <p>Conçu avec <i class="fas fa-heart" style="color:var(--orange)"></i> à Dakar, Sénégal</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ===================== WhatsApp Float ===================== -->
+<a href="https://wa.me/221772952093?text=Bonjour%20Jolof%20Papeterie%2C%20je%20souhaite%20avoir%20des%20informations." target="_blank" class="whatsapp-float" aria-label="Contacter sur WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+  <span class="whatsapp-tooltip">Commander sur WhatsApp</span>
+</a>
+
+<!-- Scroll Top -->
+<button class="scroll-top" id="scrollTop" aria-label="Retour en haut"><i class="fas fa-chevron-up"></i></button>
+
+<!-- Cart Overlay & Sidebar -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-sidebar__header">
+    <h3><i class="fas fa-shopping-cart"></i> Mon Panier</h3>
+    <button class="cart-close" onclick="closeCart()"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="cart-sidebar__items" id="cartItems">
+    <div class="cart-empty">
+      <i class="fas fa-shopping-cart"></i>
+      <p>Votre panier est vide</p>
+      <a href="./shop.html" class="btn btn-primary btn-sm" style="margin-top:16px" onclick="closeCart()">Voir la boutique</a>
+    </div>
+  </div>
+  <div class="cart-sidebar__footer">
+    <div class="cart-total">
+      <span>Total</span>
+      <span id="cartTotal">0 FCFA</span>
+    </div>
+    <a href="./cart.html" class="btn btn-secondary btn-block" style="margin-bottom:10px">
+      <i class="fas fa-shopping-cart"></i> Voir le panier
+    </a>
+    <a href="https://wa.me/221772952093" target="_blank" class="btn btn-whatsapp btn-block" id="whatsappOrderBtn">
+      <i class="fab fa-whatsapp"></i> Commander sur WhatsApp
+    </a>
+  </div>
+</div>
+
+<!-- JS -->
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav" id="bottomNav">
+  <a href="../index.html" class="bottom-nav__item" data-page="home"><i class="fas fa-home"></i><span>Accueil</span></a>
+  <a href="./shop.html" class="bottom-nav__item" data-page="shop"><i class="fas fa-store"></i><span>Boutique</span></a>
+  <a href="./cart.html" class="bottom-nav__item" data-page="cart"><i class="fas fa-shopping-cart"></i><span>Panier</span><span class="bottom-nav__badge" id="bnCartBadge"></span></a>
+  <button class="bottom-nav__item" onclick="document.getElementById('searchInput')?.focus();window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-search"></i><span>Chercher</span></button>
+  <button class="bottom-nav__item" onclick="openMobileMenu()"><i class="fas fa-bars"></i><span>Menu</span></button>
+</nav>
+<script src="../assets/js/main.js?v=20260623"></script>
+<script src="../assets/js/chatbot.js"></script>
+</body>
+</html>
+

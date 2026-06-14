@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nos Marques – Jolof Papeterie | SCHNEIDER, CLAIREFONTAINE, EXACOMPTA, ARMOR, FELLOWES</title>
+  <meta name="description" content="Découvrez les 5 grandes marques partenaires de Jolof Papeterie : SCHNEIDER, CLAIREFONTAINE, EXACOMPTA, ARMOR, FELLOWES. Des produits certifiés, disponibles à Dakar.">
+  <meta name="keywords" content="marques papeterie Dakar, Schneider Sénégal, Clairefontaine Dakar, Exacompta, Armor toner, Fellowes bureau">
+  <meta name="author" content="Jolof Papeterie">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Nos Marques Partenaires – Jolof Papeterie">
+  <meta property="og:description" content="SCHNEIDER, CLAIREFONTAINE, EXACOMPTA, ARMOR, FELLOWES — des marques de confiance disponibles chez Jolof Papeterie à Dakar.">
+  <meta property="og:url" content="https://www.jolofpapeterie.com/pages/brands.html">
+  <meta property="og:image" content="../assets/images/logo-jp.jpeg">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="../assets/css/main.css?v=20260623">
+  <link rel="stylesheet" href="../assets/css/premium.css">
+
+  <style>
+    /* Page Hero */
+    .page-hero {
+      background: linear-gradient(135deg, var(--blue-dark) 0%, #0d1e4f 100%);
+      padding: 80px 0 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    .page-hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -10%;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(244,121,32,.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .page-hero__breadcrumb {
+      display: flex; align-items: center; gap: 8px;
+      font-size: .85rem; color: rgba(255,255,255,.6); margin-bottom: 20px;
+    }
+    .page-hero__breadcrumb a { color: rgba(255,255,255,.6); text-decoration: none; }
+    .page-hero__breadcrumb a:hover { color: var(--orange); }
+    .page-hero__breadcrumb .sep { color: rgba(255,255,255,.3); }
+    .page-hero__breadcrumb .current { color: var(--orange); }
+    .page-hero h1 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800; color: var(--white); margin-bottom: 16px;
+    }
+    .page-hero p {
+      font-size: 1.05rem; color: rgba(255,255,255,.8);
+      max-width: 640px; line-height: 1.7;
+    }
+
+    /* Brand Cards */
+    .brand-full-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      margin-bottom: 40px;
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      transition: var(--transition);
+      border: 1px solid var(--gray-200);
+    }
+    .brand-full-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-3px); }
+    .brand-full-card.reverse { direction: rtl; }
+    .brand-full-card.reverse > * { direction: ltr; }
+
+    .brand-full-card__logo-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 50px 30px;
+      text-align: center;
+    }
+    .brand-full-card__logo-name {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 900;
+      letter-spacing: -.02em;
+      margin-bottom: 14px;
+      line-height: 1;
+    }
+    .brand-full-card__origin {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: .8rem; font-weight: 600;
+      padding: 5px 12px; border-radius: 20px;
+      background: rgba(255,255,255,.8);
+      border: 1px solid currentColor;
+    }
+    .brand-full-card__body {
+      padding: 40px 44px;
+      border-left: 1px solid var(--gray-100);
+    }
+    .brand-full-card.reverse .brand-full-card__body { border-left: none; border-right: 1px solid var(--gray-100); }
+
+    .brand-tagline {
+      font-size: .85rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: .06em; color: var(--orange); margin-bottom: 12px;
+    }
+    .brand-full-card__body h2 {
+      font-size: 1.5rem; font-weight: 800; color: var(--blue-dark);
+      margin-bottom: 16px;
+    }
+    .brand-full-card__body p {
+      font-size: .92rem; color: var(--gray-600); line-height: 1.75;
+      margin-bottom: 16px;
+    }
+    .brand-products {
+      margin: 20px 0 28px;
+    }
+    .brand-products h4 {
+      font-size: .85rem; font-weight: 700; color: var(--gray-700);
+      text-transform: uppercase; letter-spacing: .05em; margin-bottom: 12px;
+    }
+    .brand-products ul {
+      list-style: none; padding: 0; margin: 0;
+      display: flex; flex-wrap: wrap; gap: 8px;
+    }
+    .brand-products ul li {
+      background: var(--gray-100); color: var(--gray-700);
+      font-size: .82rem; font-weight: 500;
+      padding: 5px 12px; border-radius: 20px;
+    }
+    .brand-products ul li i { margin-right: 5px; font-size: .75rem; }
+
+    /* Schneider colors */
+    .panel-schneider { background: linear-gradient(135deg, #c8102e08, #c8102e18); }
+    .logo-schneider { color: #c8102e; font-size: 2.6rem; }
+    .origin-schneider { color: #c8102e; }
+
+    /* Clairefontaine colors */
+    .panel-clairefontaine { background: linear-gradient(135deg, #003087 08, #00308718); }
+    .logo-clairefontaine { color: #003087; font-size: 2rem; }
+    .origin-clairefontaine { color: #003087; }
+
+    /* Exacompta colors */
+    .panel-exacompta { background: linear-gradient(135deg, #0066cc08, #0066cc18); }
+    .logo-exacompta { color: #0066cc; font-size: 2.2rem; }
+    .origin-exacompta { color: #0066cc; }
+
+    /* Armor colors */
+    .panel-armor { background: linear-gradient(135deg, #e3183708, #e3183718); }
+    .logo-armor { color: #e31837; font-size: 2.8rem; }
+    .origin-armor { color: #e31837; }
+
+    /* Fellowes colors */
+    .panel-fellowes { background: linear-gradient(135deg, #005dab08, #005dab18); }
+    .logo-fellowes { color: #005dab; font-size: 2rem; }
+    .origin-fellowes { color: #005dab; }
+
+    /* Why section */
+    .why-brands-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .why-brands-card {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: 36px 28px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      border-bottom: 4px solid var(--orange);
+    }
+    .why-brands-card__icon {
+      width: 68px; height: 68px; border-radius: 50%;
+      background: linear-gradient(135deg, rgba(244,121,32,.1), rgba(26,47,122,.06));
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 1.6rem; color: var(--orange);
+    }
+    .why-brands-card h3 { font-size: 1rem; font-weight: 700; color: var(--blue-dark); margin-bottom: 10px; }
+    .why-brands-card p { font-size: .875rem; color: var(--gray-600); line-height: 1.65; }
+
+    /* CTA */
+    .cta-section {
+      background: linear-gradient(135deg, var(--blue-dark) 0%, #0d1e4f 100%);
+      border-radius: var(--radius-lg);
+      padding: 60px 50px;
+      text-align: center;
+      color: var(--white);
+    }
+    .cta-section h2 { font-size: 2rem; font-weight: 800; margin-bottom: 16px; }
+    .cta-section p { font-size: 1.05rem; color: rgba(255,255,255,.8); max-width: 520px; margin: 0 auto 32px; }
+    .cta-section .btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+    @media (max-width: 992px) {
+      .brand-full-card { grid-template-columns: 1fr; }
+      .brand-full-card.reverse { direction: ltr; }
+      .brand-full-card__logo-panel { padding: 40px 30px 30px; }
+      .brand-full-card__body { border-left: none !important; border-right: none !important; border-top: 1px solid var(--gray-100); }
+      .why-brands-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .why-brands-grid { grid-template-columns: 1fr; }
+      .cta-section { padding: 40px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===================== TOPBAR ===================== -->
+<div class="topbar">
+  <div class="container">
+    <div class="flex-between">
+      <div class="flex-gap">
+        <span><i class="fas fa-map-marker-alt"></i> Marché Colobane, Dakar</span>
+        <span class="topbar__sep" style="width:1px;height:14px;background:rgba(255,255,255,.3)"></span>
+        <span><i class="fas fa-clock"></i> Lun–Sam : 08h00 – 19h00</span>
+      </div>
+      <div class="flex-gap">
+        <a href="tel:+221772952093"><i class="fas fa-phone"></i> +221 77 295 20 93</a>
+        <span class="topbar__sep" style="width:1px;height:14px;background:rgba(255,255,255,.3)"></span>
+        <a href="./contact.html"><i class="fas fa-envelope"></i> Contact</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== HEADER ===================== -->
+<header class="header">
+  <div class="navbar">
+    <div class="container">
+      <button class="hamburger" id="hamburgerBtn" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <a href="../index.html" class="navbar__logo">
+        <img src="../assets/images/logo-jp.jpeg" alt="Jolof Papeterie Logo" loading="eager">
+        <div class="navbar__logo-text">
+          <span class="brand">Jolof Papeterie</span>
+          <span class="slogan">Qualité & Proximité</span>
+        </div>
+      </a>
+      <div class="navbar__search">
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="Rechercher un produit, une marque…" aria-label="Recherche">
+          <button onclick="handleSearch()" aria-label="Lancer la recherche"><i class="fas fa-search"></i></button>
+        </div>
+      </div>
+      <div class="navbar__actions">
+        <a href="./shop.html" class="nav-icon-btn">
+          <i class="fas fa-store"></i>
+          <span>Boutique</span>
+        </a>
+        <button class="nav-icon-btn" id="cartToggle" aria-label="Panier">
+          <i class="fas fa-shopping-cart"></i>
+          <span>Panier</span>
+          <span class="badge" id="cartBadge">0</span>
+        </button>
+        <a href="https://wa.me/221772952093?text=Bonjour%20Jolof%20Papeterie%2C%20je%20souhaite%20passer%20une%20commande." target="_blank" class="nav-icon-btn btn-whatsapp-nav">
+          <i class="fab fa-whatsapp"></i>
+          <span>Commander</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Nav Menu -->
+  <nav class="nav-menu" aria-label="Navigation principale">
+    <div class="container">
+      <div class="nav-menu__item">
+        <a href="../index.html" class="nav-menu__link"><i class="fas fa-home"></i> Accueil</a>
+      </div>
+      <div class="nav-menu__item">
+        <a href="./shop.html" class="nav-menu__link">Boutique <i class="fas fa-chevron-down"></i></a>
+        <div class="dropdown">
+          <a href="./shop.html?cat=ecriture">Écriture & Stylos</a>
+          <a href="./shop.html?cat=cahiers">Cahiers & Papier</a>
+          <a href="./shop.html?cat=organisation">Organisation & Bureau</a>
+          <a href="./shop.html?cat=informatique">Bureautique Informatique</a>
+          <a href="./shop.html?cat=tampons">Tampons & Notes</a>
+          <a href="./shop.html?cat=sacs">Sacs & Cartables</a>
+          <a href="./shop.html">Voir tout le catalogue</a>
+        </div>
+      </div>
+      <div class="nav-menu__item">
+        <a href="./categories.html" class="nav-menu__link">Catégories</a>
+      </div>
+      <div class="nav-menu__item">
+        <a href="./brands.html" class="nav-menu__link active">Nos Marques</a>
+      </div>
+      <div class="nav-menu__item">
+        <a href="./about.html" class="nav-menu__link">À Propos</a>
+      </div>
+      <div class="nav-menu__item">
+        <a href="./blog.html" class="nav-menu__link">Conseils</a>
+      </div>
+      <div class="nav-menu__item">
+        <a href="./contact.html" class="nav-menu__link">Contact</a>
+      </div>
+      <div class="nav-menu__item">
+        <a href="./partners.html" class="nav-menu__link">Partenaires</a>
+      </div>
+      <div class="nav-menu__item nav-menu__promo" style="margin-left:auto">
+        <a href="./shop.html?sale=true" class="nav-menu__link"><i class="fas fa-tag"></i> Promotions</a>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<!-- ===================== MOBILE MENU ===================== -->
+<div class="mobile-menu-overlay" id="mobileOverlay"></div>
+<div class="mobile-menu" id="mobileMenu">
+  <div class="mobile-menu__header">
+    <img src="../assets/images/logo-jp.jpeg" alt="Jolof Papeterie">
+    <button class="mobile-close" id="mobileClose"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="mobile-menu__search">
+    <input type="text" placeholder="Rechercher…" onkeyup="if(event.key==='Enter') handleSearch()">
+  </div>
+  <nav class="mobile-menu__nav">
+    <a href="../index.html"><i class="fas fa-home"></i> Accueil</a>
+    <a href="./shop.html"><i class="fas fa-store"></i> Boutique</a>
+    <a href="./categories.html"><i class="fas fa-th-large"></i> Catégories</a>
+    <a href="./brands.html" class="active"><i class="fas fa-award"></i> Nos Marques</a>
+    <a href="./about.html"><i class="fas fa-info-circle"></i> À Propos</a>
+    <a href="./blog.html"><i class="fas fa-blog"></i> Conseils</a>
+    <a href="./contact.html"><i class="fas fa-envelope"></i> Contact</a>
+    <a href="./faq.html"><i class="fas fa-question-circle"></i> FAQ</a>
+    <a href="./partners.html"><i class="fas fa-handshake"></i> Partenaires</a>
+    <a href="./shop.html?sale=true" style="color:var(--orange)"><i class="fas fa-tag"></i> Promotions</a>
+  </nav>
+  <div class="mobile-menu__footer">
+    <a href="tel:+221772952093" class="btn btn-secondary btn-block" style="margin-bottom:10px"><i class="fas fa-phone"></i> +221 77 295 20 93</a>
+    <a href="https://wa.me/221772952093" target="_blank" class="btn btn-whatsapp btn-block"><i class="fab fa-whatsapp"></i> Commander sur WhatsApp</a>
+  </div>
+</div>
+
+<!-- ===================== PAGE HERO ===================== -->
+<section class="page-hero">
+  <div class="container">
+    <div class="page-hero__breadcrumb">
+      <a href="../index.html">Accueil</a>
+      <span class="sep"><i class="fas fa-chevron-right"></i></span>
+      <span class="current">Nos Marques</span>
+    </div>
+    <h1>Nos marques partenaires</h1>
+    <p>Jolof Papeterie distribue officiellement 5 grandes marques internationales reconnues pour leur qualité exceptionnelle, leur fiabilité et leur innovation dans le domaine de la papeterie et du bureau.</p>
+  </div>
+</section>
+
+<!-- ===================== INTRO ===================== -->
+<section class="section-sm">
+  <div class="container">
+    <div style="background:linear-gradient(135deg,#f0f4ff,#fff7f0);border-radius:var(--radius-lg);padding:44px 50px;display:flex;gap:32px;align-items:center">
+      <div style="font-size:3.5rem;color:var(--orange);flex-shrink:0"><i class="fas fa-award"></i></div>
+      <div>
+        <h2 style="font-size:1.4rem;margin-bottom:12px;color:var(--blue-dark)">Un positionnement qualité assumé</h2>
+        <p style="color:var(--gray-700);line-height:1.75;margin:0">
+          Chez Jolof Papeterie, nous refusons le compromis sur la qualité. C'est pourquoi nous avons soigneusement sélectionné des partenaires de renommée mondiale, dont les produits sont utilisés quotidiennement par des millions de professionnels, d'étudiants et d'enseignants à travers le monde. Chaque marque a été choisie pour ses valeurs, sa longévité et sa capacité à répondre aux besoins concrets de nos clients au Sénégal.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== NOS MARQUES ===================== -->
+<section class="section">
+  <div class="container">
+    <span class="section-badge" id="brandsBadge">Nos marques</span>
+    <h2 class="section-title">Découvrez chaque marque en détail</h2>
+    <div id="brandsDetailContainer">
+      <div style="text-align:center;padding:60px 0;color:var(--gray-500)">
+        <i class="fas fa-spinner fa-spin" style="font-size:2rem;margin-bottom:16px;display:block"></i>
+        Chargement des marques…
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+(async function() {
+  const BASE = 'https://www.jolofpapeterie.com';
+  const PALETTE = [
+    '#c8102e','#003087','#0066cc','#e31837','#005dab',
+    '#2d6a4f','#7b2d8b','#e07b00','#1a6b3c','#c45200'
+  ];
+  try {
+    const resp = await fetch(BASE + '/api/brands?limit=50&sort=order');
+    const json = await resp.json();
+    const brands = (json.data || json.brands || json || []).filter(b => b.isActive !== false);
+    const container = document.getElementById('brandsDetailContainer');
+    const badge = document.getElementById('brandsBadge');
+    if (!container) return;
+    if (!brands.length) {
+      container.innerHTML = '<p style="text-align:center;color:var(--gray-500);padding:40px 0">Aucune marque disponible pour le moment.</p>';
+      return;
+    }
+    badge.textContent = `Nos ${brands.length} marque${brands.length > 1 ? 's' : ''}`;
+    container.innerHTML = brands.map((b, i) => {
+      const color = PALETTE[i % PALETTE.length];
+      const isReverse = i % 2 === 1;
+      const logoHtml = b.logo
+        ? `<img src="${b.logo.startsWith('http') ? b.logo : BASE + b.logo}" alt="${b.name}" style="max-height:80px;max-width:160px;object-fit:contain;margin-bottom:16px;">`
+        : `<div style="font-size:clamp(1.4rem,3vw,2.4rem);font-weight:900;color:${color};margin-bottom:16px;font-family:'Poppins',sans-serif;letter-spacing:-.02em;line-height:1">${b.name.toUpperCase()}</div>`;
+      const websiteLink = b.website
+        ? `<a href="${b.website}" target="_blank" rel="noopener" class="btn btn-outline btn-sm" style="margin-right:10px"><i class="fas fa-globe"></i> Site officiel</a>`
+        : '';
+      return `<div class="brand-full-card${isReverse ? ' reverse' : ''}" id="${b.slug}" style="--brand-color:${color}">
+        <div class="brand-full-card__logo-panel" style="background:linear-gradient(135deg,${color}10,${color}20)">
+          ${logoHtml}
+          <div class="brand-full-card__origin" style="color:${color};border-color:${color}">
+            <i class="fas fa-award"></i> Marque partenaire
+          </div>
+        </div>
+        <div class="brand-full-card__body">
+          <div class="brand-tagline">${b.name}</div>
+          <h2>${b.name} — Marque partenaire officielle</h2>
+          <p>${b.description || 'Une marque de confiance distribuée par Jolof Papeterie, sélectionnée pour sa qualité et sa fiabilité.'}</p>
+          <div style="margin-top:24px;display:flex;flex-wrap:wrap;gap:10px">
+            ${websiteLink}
+            <a href="./shop.html?brand=${b.slug}" class="btn btn-primary"><i class="fas fa-shopping-bag"></i> Voir les produits ${b.name.toUpperCase()}</a>
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+  } catch(e) {
+    const container = document.getElementById('brandsDetailContainer');
+    if (container) container.innerHTML = '<p style="text-align:center;color:var(--gray-500);padding:40px 0">Impossible de charger les marques. Veuillez réessayer.</p>';
+    console.warn('Brands detail load error', e);
+  }
+})();
+</script>
+
+<!-- ===================== POURQUOI CES MARQUES ===================== -->
+<section class="section" style="background:var(--gray-100)">
+  <div class="container">
+    <span class="section-badge">Notre engagement qualité</span>
+    <h2 class="section-title">Pourquoi ces marques ?</h2>
+    <p class="section-subtitle">Chaque marque distribuée par Jolof Papeterie a été sélectionnée selon des critères stricts de qualité, de fiabilité et d'adéquation aux besoins de nos clients.</p>
+    <div class="why-brands-grid">
+      <div class="why-brands-card">
+        <div class="why-brands-card__icon"><i class="fas fa-history"></i></div>
+        <h3>Des marques centenaires</h3>
+        <p>Nos partenaires comptent en moyenne 80 ans d'existence. Cette longévité est gage de savoir-faire, d'innovation continue et de solidité financière.</p>
+      </div>
+      <div class="why-brands-card">
+        <div class="why-brands-card__icon"><i class="fas fa-certificate"></i></div>
+        <h3>Certifications internationales</h3>
+        <p>Tous nos produits sont certifiés selon les normes internationales les plus strictes : ISO, CE, FSC pour le papier, normes environnementales européennes.</p>
+      </div>
+      <div class="why-brands-card">
+        <div class="why-brands-card__icon"><i class="fas fa-globe-europe"></i></div>
+        <h3>Présence mondiale</h3>
+        <p>Ces marques sont distribuées dans plus de 100 pays. Leurs produits sont utilisés quotidiennement par des millions d'élèves, d'étudiants et de professionnels.</p>
+      </div>
+      <div class="why-brands-card">
+        <div class="why-brands-card__icon"><i class="fas fa-leaf"></i></div>
+        <h3>Engagement environnemental</h3>
+        <p>Nos partenaires prennent au sérieux leur responsabilité environnementale : papiers recyclés, encres écologiques, emballages réduits, forêts gérées durablement.</p>
+      </div>
+      <div class="why-brands-card">
+        <div class="why-brands-card__icon"><i class="fas fa-users"></i></div>
+        <h3>Adaptées à tous les profils</h3>
+        <p>Élèves, étudiants, enseignants, secrétaires, directeurs, comptables — nos marques couvrent les besoins de tous les profils avec des gammes complètes et adaptées.</p>
+      </div>
+      <div class="why-brands-card">
+        <div class="why-brands-card__icon"><i class="fas fa-shield-alt"></i></div>
+        <h3>Garantie d'authenticité</h3>
+        <p>Jolof Papeterie est distributeur officiel. Tous nos produits sont authentiques, jamais des contrefaçons. Votre investissement est protégé.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CTA ===================== -->
+<section class="section-sm">
+  <div class="container">
+    <div class="cta-section">
+      <span class="section-badge" style="background:rgba(244,121,32,.25);color:#f5a623;margin-bottom:16px">Passez à l'action</span>
+      <h2>Découvrez tous nos produits</h2>
+      <p>Plus de 2000 produits des meilleures marques vous attendent dans notre boutique. Qualité garantie, livraison rapide à Dakar.</p>
+      <div class="btns">
+        <a href="./shop.html" class="btn btn-primary btn-lg"><i class="fas fa-shopping-bag"></i> Voir la boutique</a>
+        <a href="https://wa.me/221772952093?text=Bonjour%2C%20je%20voudrais%20des%20informations%20sur%20vos%20marques." target="_blank" class="btn btn-whatsapp btn-lg"><i class="fab fa-whatsapp"></i> Demander conseil sur WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <div class="logo">
+          <img src="../assets/images/logo-jp.jpeg" alt="Jolof Papeterie">
+          <div class="logo-text">
+            <div class="name">Jolof Papeterie</div>
+            <div class="sub">Qualité & Proximité</div>
+          </div>
+        </div>
+        <p>Votre spécialiste en fournitures scolaires, matériel de bureau et consommables informatiques à Dakar. Des produits de qualité, disponibles toute l'année.</p>
+        <div class="footer__social">
+          <a href="#" class="social-btn" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="https://wa.me/221772952093" target="_blank" class="social-btn" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+          <a href="#" class="social-btn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+
+      <div class="footer__col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="../index.html"><i class="fas fa-chevron-right"></i> Accueil</a></li>
+          <li><a href="./shop.html"><i class="fas fa-chevron-right"></i> Boutique</a></li>
+          <li><a href="./categories.html"><i class="fas fa-chevron-right"></i> Catégories</a></li>
+          <li><a href="./brands.html"><i class="fas fa-chevron-right"></i> Nos Marques</a></li>
+          <li><a href="./about.html"><i class="fas fa-chevron-right"></i> À Propos</a></li>
+          <li><a href="./blog.html"><i class="fas fa-chevron-right"></i> Conseils</a></li>
+          <li><a href="./contact.html"><i class="fas fa-chevron-right"></i> Contact</a></li>
+          <li><a href="./faq.html"><i class="fas fa-chevron-right"></i> FAQ</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h4>Nos Marques</h4>
+        <ul>
+          <li><a href="./shop.html?brand=schneider"><i class="fas fa-chevron-right"></i> SCHNEIDER</a></li>
+          <li><a href="./shop.html?brand=clairefontaine"><i class="fas fa-chevron-right"></i> CLAIREFONTAINE</a></li>
+          <li><a href="./shop.html?brand=exacompta"><i class="fas fa-chevron-right"></i> EXACOMPTA</a></li>
+          <li><a href="./shop.html?brand=armor"><i class="fas fa-chevron-right"></i> ARMOR</a></li>
+          <li><a href="./shop.html?brand=fellowes"><i class="fas fa-chevron-right"></i> FELLOWES</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h4>Contactez-nous</h4>
+        <div class="footer__contact-item">
+          <i class="fas fa-map-marker-alt"></i>
+          <p>Marché Colobane, Dakar, Sénégal</p>
+        </div>
+        <div class="footer__contact-item">
+          <i class="fas fa-phone"></i>
+          <p><a href="tel:+221772952093">+221 77 295 20 93</a></p>
+        </div>
+        <div class="footer__contact-item">
+          <i class="fab fa-whatsapp"></i>
+          <p><a href="https://wa.me/221772952093" target="_blank">Commander sur WhatsApp</a></p>
+        </div>
+        <div class="footer__contact-item">
+          <i class="fas fa-clock"></i>
+          <p>Lun–Sam : 08h00 – 19h00</p>
+        </div>
+        <div class="footer__contact-item">
+          <i class="fas fa-globe"></i>
+          <p><a href="https://www.jolofpapeterie.com" target="_blank">www.jolofpapeterie.com</a></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <p>&copy; 2024 Jolof Papeterie. Tous droits réservés.</p>
+      <div style="display:flex;gap:20px;flex-wrap:wrap">
+        <a href="./mentions-legales.html">Mentions légales</a>
+        <a href="./politique-confidentialite.html">Confidentialité</a>
+        <a href="./cgv.html">CGV</a>
+      </div>
+      <p>Conçu avec <i class="fas fa-heart" style="color:var(--orange)"></i> à Dakar, Sénégal</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ===================== WhatsApp Float ===================== -->
+<a href="https://wa.me/221772952093?text=Bonjour%20Jolof%20Papeterie%2C%20je%20souhaite%20avoir%20des%20informations." target="_blank" class="whatsapp-float" aria-label="Contacter sur WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+  <span class="whatsapp-tooltip">Commander sur WhatsApp</span>
+</a>
+
+<!-- Scroll Top -->
+<button class="scroll-top" id="scrollTop" aria-label="Retour en haut"><i class="fas fa-chevron-up"></i></button>
+
+<!-- Cart Overlay & Sidebar -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-sidebar__header">
+    <h3><i class="fas fa-shopping-cart"></i> Mon Panier</h3>
+    <button class="cart-close" onclick="closeCart()"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="cart-sidebar__items" id="cartItems">
+    <div class="cart-empty">
+      <i class="fas fa-shopping-cart"></i>
+      <p>Votre panier est vide</p>
+      <a href="./shop.html" class="btn btn-primary btn-sm" style="margin-top:16px" onclick="closeCart()">Voir la boutique</a>
+    </div>
+  </div>
+  <div class="cart-sidebar__footer">
+    <div class="cart-total">
+      <span>Total</span>
+      <span id="cartTotal">0 FCFA</span>
+    </div>
+    <a href="./cart.html" class="btn btn-secondary btn-block" style="margin-bottom:10px">
+      <i class="fas fa-shopping-cart"></i> Voir le panier
+    </a>
+    <a href="https://wa.me/221772952093" target="_blank" class="btn btn-whatsapp btn-block" id="whatsappOrderBtn">
+      <i class="fab fa-whatsapp"></i> Commander sur WhatsApp
+    </a>
+  </div>
+</div>
+
+<!-- JS -->
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav" id="bottomNav">
+  <a href="../index.html" class="bottom-nav__item" data-page="home"><i class="fas fa-home"></i><span>Accueil</span></a>
+  <a href="./shop.html" class="bottom-nav__item" data-page="shop"><i class="fas fa-store"></i><span>Boutique</span></a>
+  <a href="./cart.html" class="bottom-nav__item" data-page="cart"><i class="fas fa-shopping-cart"></i><span>Panier</span><span class="bottom-nav__badge" id="bnCartBadge"></span></a>
+  <button class="bottom-nav__item" onclick="document.getElementById('searchInput')?.focus();window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-search"></i><span>Chercher</span></button>
+  <button class="bottom-nav__item" onclick="openMobileMenu()"><i class="fas fa-bars"></i><span>Menu</span></button>
+</nav>
+<script src="../assets/js/main.js?v=20260623"></script>
+<script src="../assets/js/chatbot.js"></script>
+</body>
+</html>
+

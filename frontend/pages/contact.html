@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact – Jolof Papeterie | Dakar, Sénégal</title>
+  <meta name="description" content="Contactez Jolof Papeterie à Dakar. Adresse : Marché Colobane. Téléphone : +221 77 295 20 93. WhatsApp disponible. Formulaire de contact en ligne.">
+  <meta name="keywords" content="contact Jolof Papeterie, papeterie Dakar adresse, téléphone papeterie Sénégal">
+  <meta name="author" content="Jolof Papeterie">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Contact – Jolof Papeterie">
+  <meta property="og:description" content="Contactez-nous à Dakar au Marché Colobane ou par WhatsApp au +221 77 295 20 93.">
+  <meta property="og:url" content="https://www.jolofpapeterie.com/pages/contact.html">
+  <meta property="og:image" content="https://www.jolofpapeterie.com/assets/images/logo-jp.jpeg">
+  <meta property="og:locale" content="fr_SN">
+  <meta property="og:site_name" content="Jolof Papeterie">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://www.jolofpapeterie.com/pages/contact.html">
+  <link rel="alternate" hreflang="fr-SN" href="https://www.jolofpapeterie.com/pages/contact.html">
+
+  <!-- Schema.org – LocalBusiness (page contact) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Jolof Papeterie",
+    "url": "https://www.jolofpapeterie.com",
+    "telephone": "+221772952093",
+    "email": "elhadji.gueye@jolofpapeterie.com",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Marché Colobane",
+      "addressLocality": "Dakar",
+      "addressRegion": "Dakar",
+      "postalCode": "11500",
+      "addressCountry": "SN"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 14.7010,
+      "longitude": -17.4620
+    },
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
+        "opens": "08:00",
+        "closes": "19:00"
+      }
+    ],
+    "contactPoint": [
+      {
+        "@type": "ContactPoint",
+        "telephone": "+221772952093",
+        "contactType": "customer service",
+        "availableLanguage": ["French"],
+        "contactOption": "TollFree"
+      }
+    ]
+  }
+  </script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="../assets/css/main.css?v=20260623">
+  <link rel="stylesheet" href="../assets/css/premium.css">
+
+  <style>
+    /* Page Hero */
+    .page-hero {
+      background: linear-gradient(135deg, var(--blue-dark) 0%, #1a3a9e 50%, #0d1e4f 100%);
+      padding: 80px 0 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    .page-hero::before {
+      content: '';
+      position: absolute;
+      top: -40%;
+      right: -5%;
+      width: 480px; height: 480px;
+      background: radial-gradient(circle, rgba(244,121,32,.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .page-hero::after {
+      content: '';
+      position: absolute;
+      bottom: -30%;
+      left: 5%;
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(255,255,255,.05) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .page-hero__breadcrumb {
+      display: flex; align-items: center; gap: 8px;
+      font-size: .85rem; color: rgba(255,255,255,.6); margin-bottom: 20px;
+    }
+    .page-hero__breadcrumb a { color: rgba(255,255,255,.6); text-decoration: none; }
+    .page-hero__breadcrumb a:hover { color: var(--orange); }
+    .page-hero__breadcrumb .sep { color: rgba(255,255,255,.3); }
+    .page-hero__breadcrumb .current { color: var(--orange); }
+    .page-hero h1 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800; color: var(--white); margin-bottom: 16px;
+    }
+    .page-hero p {
+      font-size: 1.05rem; color: rgba(255,255,255,.8);
+      max-width: 600px; line-height: 1.7;
+    }
+
+    /* Contact Layout */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 50px;
+      align-items: start;
+    }
+
+    /* Info Panel */
+    .contact-info-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .contact-info-card {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: 28px 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+      transition: var(--transition);
+      border-left: 4px solid transparent;
+    }
+    .contact-info-card:hover { border-left-color: var(--orange); box-shadow: var(--shadow-md); }
+    .contact-info-card__icon {
+      width: 50px; height: 50px; border-radius: 12px;
+      background: linear-gradient(135deg, rgba(244,121,32,.12), rgba(26,47,122,.06));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; color: var(--orange); flex-shrink: 0;
+    }
+    .contact-info-card h4 { font-size: .85rem; font-weight: 700; color: var(--gray-500); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 6px; }
+    .contact-info-card p { font-size: .92rem; color: var(--gray-700); margin: 0; line-height: 1.5; }
+    .contact-info-card a { color: var(--blue-dark); font-weight: 600; text-decoration: none; }
+    .contact-info-card a:hover { color: var(--orange); }
+
+    /* Hours table */
+    .hours-table { width: 100%; font-size: .875rem; }
+    .hours-table tr td { padding: 3px 0; color: var(--gray-600); }
+    .hours-table tr td:first-child { font-weight: 600; color: var(--gray-700); width: 110px; }
+    .hours-table .closed { color: var(--gray-400) !important; }
+
+    /* Map */
+    .map-container {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      background: var(--gray-100);
+    }
+    .map-placeholder {
+      height: 220px;
+      background: linear-gradient(135deg, #e8f0fe 0%, #fce8d5 100%);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 12px; color: var(--blue-dark);
+    }
+    .map-placeholder i { font-size: 3rem; color: var(--orange); }
+    .map-placeholder p { font-size: .9rem; color: var(--gray-600); text-align: center; margin: 0; }
+    .map-placeholder a { color: var(--orange); font-weight: 600; text-decoration: none; font-size: .85rem; }
+
+    /* Social links */
+    .contact-social { display: flex; gap: 12px; flex-wrap: wrap; }
+    .contact-social-link {
+      display: flex; align-items: center; gap: 8px;
+      padding: 8px 16px; border-radius: 24px;
+      font-size: .85rem; font-weight: 600; text-decoration: none;
+      transition: var(--transition);
+    }
+    .contact-social-link.fb { background: #1877f208; color: #1877f2; border: 1px solid #1877f230; }
+    .contact-social-link.fb:hover { background: #1877f2; color: #fff; }
+    .contact-social-link.ig { background: #e4405f08; color: #e4405f; border: 1px solid #e4405f30; }
+    .contact-social-link.ig:hover { background: #e4405f; color: #fff; }
+    .contact-social-link.wa { background: #25d36608; color: #25d366; border: 1px solid #25d36630; }
+    .contact-social-link.wa:hover { background: #25d366; color: #fff; }
+    .contact-social-link.li { background: #0a66c208; color: #0a66c2; border: 1px solid #0a66c230; }
+    .contact-social-link.li:hover { background: #0a66c2; color: #fff; }
+
+    /* Form Panel */
+    .contact-form-panel {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 44px 44px;
+      box-shadow: var(--shadow-md);
+    }
+    .contact-form-panel h2 { font-size: 1.5rem; font-weight: 800; color: var(--blue-dark); margin-bottom: 8px; }
+    .contact-form-panel .subtitle { font-size: .9rem; color: var(--gray-500); margin-bottom: 32px; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .form-group { margin-bottom: 20px; }
+    .form-group label {
+      display: block; font-size: .85rem; font-weight: 600;
+      color: var(--gray-700); margin-bottom: 8px;
+    }
+    .form-group label span { color: var(--orange); }
+    .form-control {
+      width: 100%; padding: 12px 16px;
+      border: 1.5px solid var(--gray-200);
+      border-radius: var(--radius-sm);
+      font-family: 'Inter', sans-serif;
+      font-size: .9rem; color: var(--gray-800);
+      background: var(--white);
+      transition: var(--transition);
+      box-sizing: border-box;
+    }
+    .form-control:focus {
+      outline: none;
+      border-color: var(--orange);
+      box-shadow: 0 0 0 3px rgba(244,121,32,.12);
+    }
+    .form-control.error { border-color: #e53e3e; }
+    textarea.form-control { resize: vertical; min-height: 130px; }
+    select.form-control { cursor: pointer; }
+
+    .form-submit-btn {
+      width: 100%; padding: 14px 28px;
+      background: var(--orange);
+      color: var(--white);
+      border: none; border-radius: var(--radius-sm);
+      font-family: 'Poppins', sans-serif;
+      font-size: 1rem; font-weight: 700;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      transition: var(--transition);
+    }
+    .form-submit-btn:hover { background: var(--orange-dark); transform: translateY(-1px); }
+    .form-submit-btn:disabled { opacity: .65; cursor: not-allowed; transform: none; }
+    .form-submit-btn .spinner {
+      width: 18px; height: 18px;
+      border: 2px solid rgba(255,255,255,.4);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin .7s linear infinite;
+      display: none;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Alert messages */
+    .form-alert {
+      display: none;
+      padding: 14px 18px;
+      border-radius: var(--radius-sm);
+      font-size: .9rem;
+      font-weight: 500;
+      margin-bottom: 20px;
+      align-items: center;
+      gap: 10px;
+    }
+    .form-alert.success {
+      display: flex;
+      background: #f0fff4;
+      border: 1px solid #9ae6b4;
+      color: #276749;
+    }
+    .form-alert.error {
+      display: flex;
+      background: #fff5f5;
+      border: 1px solid #fc8181;
+      color: #9b2c2c;
+    }
+
+    /* WhatsApp CTA section */
+    .whatsapp-cta {
+      background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+      border-radius: var(--radius-lg);
+      padding: 50px;
+      text-align: center;
+      color: var(--white);
+    }
+    .whatsapp-cta h2 { font-size: 1.8rem; font-weight: 800; margin-bottom: 12px; }
+    .whatsapp-cta p { font-size: 1rem; color: rgba(255,255,255,.85); max-width: 520px; margin: 0 auto 28px; line-height: 1.7; }
+    .btn-wa-big {
+      display: inline-flex; align-items: center; gap: 12px;
+      background: var(--white); color: #128c7e;
+      font-weight: 800; font-size: 1.05rem;
+      padding: 16px 36px; border-radius: 50px;
+      text-decoration: none;
+      box-shadow: 0 6px 24px rgba(0,0,0,.15);
+      transition: var(--transition);
+    }
+    .btn-wa-big:hover { transform: translateY(-3px); box-shadow: 0 12px 36px rgba(0,0,0,.2); }
+    .btn-wa-big i { font-size: 1.4rem; color: #25d366; }
+
+    @media (max-width: 992px) {
+      .contact-grid { grid-template-columns: 1fr; }
+      .contact-form-panel { padding: 32px 28px; }
+    }
+    @media (max-width: 640px) {
+      .form-row { grid-template-columns: 1fr; }
+      .contact-form-panel { padding: 24px 20px; }
+      .whatsapp-cta { padding: 36px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===================== TOPBAR ===================== -->
+<div class="topbar">
+  <div class="container">
+    <div class="flex-between">
+      <div class="flex-gap">
+        <span><i class="fas fa-map-marker-alt"></i> Marché Colobane, Dakar</span>
+        <span class="topbar__sep" style="width:1px;height:14px;background:rgba(255,255,255,.3)"></span>
+        <span><i class="fas fa-clock"></i> Lun–Sam : 08h00 – 19h00</span>
+      </div>
+      <div class="flex-gap">
+        <a href="tel:+221772952093"><i class="fas fa-phone"></i> +221 77 295 20 93</a>
+        <span class="topbar__sep" style="width:1px;height:14px;background:rgba(255,255,255,.3)"></span>
+        <a href="./contact.html"><i class="fas fa-envelope"></i> Contact</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== HEADER ===================== -->
+<header class="header">
+  <div class="navbar">
+    <div class="container">
+      <button class="hamburger" id="hamburgerBtn" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <a href="../index.html" class="navbar__logo">
+        <img src="../assets/images/logo-jp.jpeg" alt="Jolof Papeterie Logo" loading="eager">
+        <div class="navbar__logo-text">
+          <span class="brand">Jolof Papeterie</span>
+          <span class="slogan">Qualité & Proximité</span>
+        </div>
+      </a>
+      <div class="navbar__search">
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="Rechercher un produit, une marque…" aria-label="Recherche">
+          <button onclick="handleSearch()" aria-label="Lancer la recherche"><i class="fas fa-search"></i></button>
+        </div>
+      </div>
+      <div class="navbar__actions">
+        <a href="./shop.html" class="nav-icon-btn">
+          <i class="fas fa-store"></i>
+          <span>Boutique</span>
+        </a>
+        <button class="nav-icon-btn" id="cartToggle" aria-label="Panier">
+          <i class="fas fa-shopping-cart"></i>
+          <span>Panier</span>
+          <span class="badge" id="cartBadge">0</span>
+        </button>
+        <a href="https://wa.me/221772952093?text=Bonjour%20Jolof%20Papeterie%2C%20je%20souhaite%20passer%20une%20commande." target="_blank" class="nav-icon-btn btn-whatsapp-nav">
+          <i class="fab fa-whatsapp"></i>
+          <span>Commander</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Nav Menu -->
+  <nav class="nav-menu" aria-label="Navigation principale">
+    <div class="container">
+      <div class="nav-menu__item">
+        <a href="../index.html" class="nav-menu__link"><i class="fas fa-home"></i> Accueil</a>
+      </div>
+      <div class="nav-menu__item">
+        <a href="./shop.html" class="nav-menu__link">Boutique <i class="fas fa-chevron-down"></i></a>
+        <div class="dropdown">
+          <a href="./shop.html?cat=ecriture">Écriture & Stylos</a>
+          <a href="./shop.html?cat=cahiers">Cahiers & Papier</a>
+          <a href="./shop.html?cat=organisation">Organisation & Bureau</a>
+          <a href="./shop.html?cat=informatique">Bureautique Informatique</a>
+          <a href="./shop.html?cat=tampons">Tampons & Notes</a>
+          <a href="./shop.html?cat=sacs">Sacs & Cartables</a>
+          <a href="./shop.html">Voir tout le catalogue</a>
+        </div>
+      </div>
+      <div class="nav-menu__item">
+        <a href="./categories.html" class="nav-menu__link">Catégories</a>
+      </div>
+      <div class="nav-menu__item">
+        <a href="./brands.html" class="nav-menu__link">Nos Marques</a>
+      </div>
+      <div class="nav-menu__item">
+        <a href="./about.html" class="nav-menu__link">À Propos</a>
+      </div>
+      <div class="nav-menu__item">
+        <a href="./blog.html" class="nav-menu__link">Conseils</a>
+      </div>
+      <div class="nav-menu__item">
+        <a href="./contact.html" class="nav-menu__link active">Contact</a>
+      </div>
+      <div class="nav-menu__item">
+        <a href="./partners.html" class="nav-menu__link">Partenaires</a>
+      </div>
+      <div class="nav-menu__item nav-menu__promo" style="margin-left:auto">
+        <a href="./shop.html?sale=true" class="nav-menu__link"><i class="fas fa-tag"></i> Promotions</a>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<!-- ===================== MOBILE MENU ===================== -->
+<div class="mobile-menu-overlay" id="mobileOverlay"></div>
+<div class="mobile-menu" id="mobileMenu">
+  <div class="mobile-menu__header">
+    <img src="../assets/images/logo-jp.jpeg" alt="Jolof Papeterie">
+    <button class="mobile-close" id="mobileClose"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="mobile-menu__search">
+    <input type="text" placeholder="Rechercher…" onkeyup="if(event.key==='Enter') handleSearch()">
+  </div>
+  <nav class="mobile-menu__nav">
+    <a href="../index.html"><i class="fas fa-home"></i> Accueil</a>
+    <a href="./shop.html"><i class="fas fa-store"></i> Boutique</a>
+    <a href="./categories.html"><i class="fas fa-th-large"></i> Catégories</a>
+    <a href="./brands.html"><i class="fas fa-award"></i> Nos Marques</a>
+    <a href="./about.html"><i class="fas fa-info-circle"></i> À Propos</a>
+    <a href="./blog.html"><i class="fas fa-blog"></i> Conseils</a>
+    <a href="./contact.html" class="active"><i class="fas fa-envelope"></i> Contact</a>
+    <a href="./faq.html"><i class="fas fa-question-circle"></i> FAQ</a>
+    <a href="./partners.html"><i class="fas fa-handshake"></i> Partenaires</a>
+    <a href="./shop.html?sale=true" style="color:var(--orange)"><i class="fas fa-tag"></i> Promotions</a>
+  </nav>
+  <div class="mobile-menu__footer">
+    <a href="tel:+221772952093" class="btn btn-secondary btn-block" style="margin-bottom:10px"><i class="fas fa-phone"></i> +221 77 295 20 93</a>
+    <a href="https://wa.me/221772952093" target="_blank" class="btn btn-whatsapp btn-block"><i class="fab fa-whatsapp"></i> Commander sur WhatsApp</a>
+  </div>
+</div>
+
+<!-- ===================== PAGE HERO ===================== -->
+<section class="page-hero">
+  <div class="container">
+    <div class="page-hero__breadcrumb">
+      <a href="../index.html">Accueil</a>
+      <span class="sep"><i class="fas fa-chevron-right"></i></span>
+      <span class="current">Contact</span>
+    </div>
+    <h1>Contactez-nous</h1>
+    <p>Nous sommes à votre écoute pour toute question, commande ou conseil. Notre équipe vous répond rapidement par téléphone, WhatsApp ou email.</p>
+  </div>
+</section>
+
+<!-- ===================== CONTACT MAIN ===================== -->
+<section class="section">
+  <div class="container">
+    <div class="contact-grid">
+
+      <!-- LEFT: Infos + Map + Social -->
+      <div class="contact-info-panel">
+
+        <div class="contact-info-card">
+          <div class="contact-info-card__icon"><i class="fas fa-map-marker-alt"></i></div>
+          <div>
+            <h4>Adresse</h4>
+            <p>Marché Colobane<br>Dakar, Sénégal</p>
+          </div>
+        </div>
+
+        <div class="contact-info-card">
+          <div class="contact-info-card__icon"><i class="fas fa-phone"></i></div>
+          <div>
+            <h4>Téléphone</h4>
+            <p><a href="tel:+221772952093">+221 77 295 20 93</a></p>
+          </div>
+        </div>
+
+        <div class="contact-info-card">
+          <div class="contact-info-card__icon"><i class="fab fa-whatsapp"></i></div>
+          <div>
+            <h4>WhatsApp</h4>
+            <p><a href="https://wa.me/221772952093" target="_blank">+221 77 295 20 93</a><br>
+            <small style="color:var(--gray-500)">Commandes, devis, conseils</small></p>
+          </div>
+        </div>
+
+        <div class="contact-info-card">
+          <div class="contact-info-card__icon"><i class="fas fa-globe"></i></div>
+          <div>
+            <h4>Site web</h4>
+            <p><a href="https://www.jolofpapeterie.com" target="_blank">www.jolofpapeterie.com</a></p>
+          </div>
+        </div>
+
+        <div class="contact-info-card">
+          <div class="contact-info-card__icon"><i class="fas fa-clock"></i></div>
+          <div>
+            <h4>Horaires d'ouverture</h4>
+            <table class="hours-table">
+              <tr><td>Lundi</td><td>08h00 – 19h00</td></tr>
+              <tr><td>Mardi</td><td>08h00 – 19h00</td></tr>
+              <tr><td>Mercredi</td><td>08h00 – 19h00</td></tr>
+              <tr><td>Jeudi</td><td>08h00 – 19h00</td></tr>
+              <tr><td>Vendredi</td><td>08h00 – 19h00</td></tr>
+              <tr><td>Samedi</td><td>08h00 – 19h00</td></tr>
+              <tr><td class="closed">Dimanche</td><td class="closed">Fermé</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <!-- Map placeholder -->
+        <div class="map-container">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3859.8!2d-17.4500!3d14.6928!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTTCsDQxJzM0LjEiTiAxN8KwMjcnMDAuMCJX!5e0!3m2!1sfr!2ssn!4v1620000000000!5m2!1sfr!2ssn"
+            width="100%" height="220" style="border:0;display:block" allowfullscreen="" loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Jolof Papeterie – Marché Colobane, Dakar">
+          </iframe>
+        </div>
+
+        <!-- Social -->
+        <div>
+          <p style="font-size:.85rem;font-weight:700;color:var(--gray-500);text-transform:uppercase;letter-spacing:.05em;margin-bottom:12px">Suivez-nous</p>
+          <div class="contact-social">
+            <a href="#" class="contact-social-link fb"><i class="fab fa-facebook-f"></i> Facebook</a>
+            <a href="#" class="contact-social-link ig"><i class="fab fa-instagram"></i> Instagram</a>
+            <a href="https://wa.me/221772952093" target="_blank" class="contact-social-link wa"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+            <a href="#" class="contact-social-link li"><i class="fab fa-linkedin-in"></i> LinkedIn</a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT: Form -->
+      <div class="contact-form-panel">
+        <h2>Envoyez-nous un message</h2>
+        <p class="subtitle">Remplissez ce formulaire et nous vous répondrons dans les plus brefs délais (généralement sous 24h).</p>
+
+        <!-- Success alert -->
+        <div class="form-alert success" id="formSuccess" style="display:none">
+          <i class="fas fa-check-circle" style="font-size:1.2rem;flex-shrink:0"></i>
+          <span>Votre message a été envoyé avec succès ! Nous vous répondrons très prochainement.</span>
+        </div>
+
+        <!-- Error alert -->
+        <div class="form-alert error" id="formError" style="display:none">
+          <i class="fas fa-exclamation-circle" style="font-size:1.2rem;flex-shrink:0"></i>
+          <span id="formErrorMsg">Une erreur est survenue. Veuillez réessayer ou nous contacter directement sur WhatsApp.</span>
+        </div>
+
+        <form id="contactForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="firstName">Prénom <span>*</span></label>
+              <input type="text" id="firstName" name="firstName" class="form-control" placeholder="Votre prénom" required>
+            </div>
+            <div class="form-group">
+              <label for="lastName">Nom <span>*</span></label>
+              <input type="text" id="lastName" name="lastName" class="form-control" placeholder="Votre nom" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email">Email <span>*</span></label>
+              <input type="email" id="email" name="email" class="form-control" placeholder="votre@email.com" required>
+            </div>
+            <div class="form-group">
+              <label for="phone">Téléphone</label>
+              <input type="tel" id="phone" name="phone" class="form-control" placeholder="+221 77 000 00 00">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="subject">Sujet <span>*</span></label>
+            <select id="subject" name="subject" class="form-control" required>
+              <option value="" disabled selected>Choisissez un sujet</option>
+              <option value="commande">Passer une commande</option>
+              <option value="devis">Demande de devis</option>
+              <option value="information">Demande d'information produit</option>
+              <option value="disponibilite">Vérification de disponibilité</option>
+              <option value="livraison">Question sur la livraison</option>
+              <option value="reclamation">Réclamation / SAV</option>
+              <option value="partenariat">Partenariat / B2B</option>
+              <option value="autre">Autre</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message <span>*</span></label>
+            <textarea id="message" name="message" class="form-control" placeholder="Décrivez votre demande en détail…" required></textarea>
+          </div>
+
+          <button type="submit" class="form-submit-btn" id="submitBtn">
+            <span class="spinner" id="submitSpinner"></span>
+            <i class="fas fa-paper-plane" id="submitIcon"></i>
+            <span id="submitText">Envoyer le message</span>
+          </button>
+
+          <p style="font-size:.8rem;color:var(--gray-500);margin-top:14px;text-align:center">
+            <i class="fas fa-lock"></i> Vos données sont protégées et ne seront jamais partagées.
+          </p>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== WHATSAPP CTA ===================== -->
+<section class="section-sm">
+  <div class="container">
+    <div class="whatsapp-cta">
+      <i class="fab fa-whatsapp" style="font-size:4rem;opacity:.2;margin-bottom:16px;display:block"></i>
+      <h2>Vous préférez WhatsApp ?</h2>
+      <p>C'est notre canal préféré ! Écrivez-nous directement sur WhatsApp pour une réponse encore plus rapide. Commandes, devis, questions sur les produits — nous sommes là.</p>
+      <a href="https://wa.me/221772952093?text=Bonjour%20Jolof%20Papeterie%2C%20je%20souhaite%20avoir%20des%20informations." target="_blank" class="btn-wa-big">
+        <i class="fab fa-whatsapp"></i> Ouvrir WhatsApp maintenant
+      </a>
+      <p style="margin-top:18px;font-size:.85rem;color:rgba(255,255,255,.6)">Réponse garantie sous 2h pendant les horaires d'ouverture</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <div class="logo">
+          <img src="../assets/images/logo-jp.jpeg" alt="Jolof Papeterie">
+          <div class="logo-text">
+            <div class="name">Jolof Papeterie</div>
+            <div class="sub">Qualité & Proximité</div>
+          </div>
+        </div>
+        <p>Votre spécialiste en fournitures scolaires, matériel de bureau et consommables informatiques à Dakar. Des produits de qualité, disponibles toute l'année.</p>
+        <div class="footer__social">
+          <a href="#" class="social-btn" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="https://wa.me/221772952093" target="_blank" class="social-btn" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+          <a href="#" class="social-btn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+
+      <div class="footer__col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="../index.html"><i class="fas fa-chevron-right"></i> Accueil</a></li>
+          <li><a href="./shop.html"><i class="fas fa-chevron-right"></i> Boutique</a></li>
+          <li><a href="./categories.html"><i class="fas fa-chevron-right"></i> Catégories</a></li>
+          <li><a href="./brands.html"><i class="fas fa-chevron-right"></i> Nos Marques</a></li>
+          <li><a href="./about.html"><i class="fas fa-chevron-right"></i> À Propos</a></li>
+          <li><a href="./blog.html"><i class="fas fa-chevron-right"></i> Conseils</a></li>
+          <li><a href="./contact.html"><i class="fas fa-chevron-right"></i> Contact</a></li>
+          <li><a href="./faq.html"><i class="fas fa-chevron-right"></i> FAQ</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h4>Catégories</h4>
+        <ul>
+          <li><a href="./shop.html?cat=ecriture"><i class="fas fa-chevron-right"></i> Écriture</a></li>
+          <li><a href="./shop.html?cat=cahiers"><i class="fas fa-chevron-right"></i> Cahiers & Papier</a></li>
+          <li><a href="./shop.html?cat=organisation"><i class="fas fa-chevron-right"></i> Organisation</a></li>
+          <li><a href="./shop.html?cat=informatique"><i class="fas fa-chevron-right"></i> Bureautique</a></li>
+          <li><a href="./shop.html?cat=surligneurs"><i class="fas fa-chevron-right"></i> Surligneurs</a></li>
+          <li><a href="./shop.html?cat=accessoires"><i class="fas fa-chevron-right"></i> Accessoires</a></li>
+          <li><a href="./shop.html?cat=tampons"><i class="fas fa-chevron-right"></i> Tampons</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h4>Contactez-nous</h4>
+        <div class="footer__contact-item">
+          <i class="fas fa-map-marker-alt"></i>
+          <p>Marché Colobane, Dakar, Sénégal</p>
+        </div>
+        <div class="footer__contact-item">
+          <i class="fas fa-phone"></i>
+          <p><a href="tel:+221772952093">+221 77 295 20 93</a></p>
+        </div>
+        <div class="footer__contact-item">
+          <i class="fab fa-whatsapp"></i>
+          <p><a href="https://wa.me/221772952093" target="_blank">Commander sur WhatsApp</a></p>
+        </div>
+        <div class="footer__contact-item">
+          <i class="fas fa-clock"></i>
+          <p>Lun–Sam : 08h00 – 19h00</p>
+        </div>
+        <div class="footer__contact-item">
+          <i class="fas fa-globe"></i>
+          <p><a href="https://www.jolofpapeterie.com" target="_blank">www.jolofpapeterie.com</a></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <p>&copy; 2024 Jolof Papeterie. Tous droits réservés.</p>
+      <div style="display:flex;gap:20px;flex-wrap:wrap">
+        <a href="./mentions-legales.html">Mentions légales</a>
+        <a href="./politique-confidentialite.html">Confidentialité</a>
+        <a href="./cgv.html">CGV</a>
+      </div>
+      <p>Conçu avec <i class="fas fa-heart" style="color:var(--orange)"></i> à Dakar, Sénégal</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ===================== WhatsApp Float ===================== -->
+<a href="https://wa.me/221772952093?text=Bonjour%20Jolof%20Papeterie%2C%20je%20souhaite%20avoir%20des%20informations." target="_blank" class="whatsapp-float" aria-label="Contacter sur WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+  <span class="whatsapp-tooltip">Commander sur WhatsApp</span>
+</a>
+
+<!-- Scroll Top -->
+<button class="scroll-top" id="scrollTop" aria-label="Retour en haut"><i class="fas fa-chevron-up"></i></button>
+
+<!-- Cart Overlay & Sidebar -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-sidebar__header">
+    <h3><i class="fas fa-shopping-cart"></i> Mon Panier</h3>
+    <button class="cart-close" onclick="closeCart()"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="cart-sidebar__items" id="cartItems">
+    <div class="cart-empty">
+      <i class="fas fa-shopping-cart"></i>
+      <p>Votre panier est vide</p>
+      <a href="./shop.html" class="btn btn-primary btn-sm" style="margin-top:16px" onclick="closeCart()">Voir la boutique</a>
+    </div>
+  </div>
+  <div class="cart-sidebar__footer">
+    <div class="cart-total">
+      <span>Total</span>
+      <span id="cartTotal">0 FCFA</span>
+    </div>
+    <a href="./cart.html" class="btn btn-secondary btn-block" style="margin-bottom:10px">
+      <i class="fas fa-shopping-cart"></i> Voir le panier
+    </a>
+    <a href="https://wa.me/221772952093" target="_blank" class="btn btn-whatsapp btn-block" id="whatsappOrderBtn">
+      <i class="fab fa-whatsapp"></i> Commander sur WhatsApp
+    </a>
+  </div>
+</div>
+
+<!-- JS -->
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav" id="bottomNav">
+  <a href="../index.html" class="bottom-nav__item" data-page="home"><i class="fas fa-home"></i><span>Accueil</span></a>
+  <a href="./shop.html" class="bottom-nav__item" data-page="shop"><i class="fas fa-store"></i><span>Boutique</span></a>
+  <a href="./cart.html" class="bottom-nav__item" data-page="cart"><i class="fas fa-shopping-cart"></i><span>Panier</span><span class="bottom-nav__badge" id="bnCartBadge"></span></a>
+  <button class="bottom-nav__item" onclick="document.getElementById('searchInput')?.focus();window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-search"></i><span>Chercher</span></button>
+  <button class="bottom-nav__item" onclick="openMobileMenu()"><i class="fas fa-bars"></i><span>Menu</span></button>
+</nav>
+<script src="../assets/js/main.js?v=20260623"></script>
+<script src="../assets/js/chatbot.js"></script>
+<script>
+  document.getElementById('contactForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    const btn = document.getElementById('submitBtn');
+    const spinner = document.getElementById('submitSpinner');
+    const icon = document.getElementById('submitIcon');
+    const text = document.getElementById('submitText');
+    const successAlert = document.getElementById('formSuccess');
+    const errorAlert = document.getElementById('formError');
+    const errorMsg = document.getElementById('formErrorMsg');
+
+    // Hide previous alerts
+    successAlert.style.display = 'none';
+    errorAlert.style.display = 'none';
+
+    // Validate required fields
+    const required = ['firstName', 'lastName', 'email', 'subject', 'message'];
+    let valid = true;
+    required.forEach(id => {
+      const el = document.getElementById(id);
+      if (!el.value.trim()) {
+        el.classList.add('error');
+        valid = false;
+      } else {
+        el.classList.remove('error');
+      }
+    });
+
+    if (!valid) {
+      errorMsg.textContent = 'Veuillez remplir tous les champs obligatoires.';
+      errorAlert.style.display = 'flex';
+      return;
+    }
+
+    // Loading state
+    btn.disabled = true;
+    spinner.style.display = 'block';
+    icon.style.display = 'none';
+    text.textContent = 'Envoi en cours…';
+
+    const payload = {
+      name: `${document.getElementById('firstName').value.trim()} ${document.getElementById('lastName').value.trim()}`,
+      email: document.getElementById('email').value.trim(),
+      phone: document.getElementById('phone').value.trim(),
+      subject: document.getElementById('subject').value,
+      message: document.getElementById('message').value.trim()
+    };
+
+    try {
+      const response = await fetch('https://www.jolofpapeterie.com/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+
+      if (response.ok) {
+        successAlert.style.display = 'flex';
+        document.getElementById('contactForm').reset();
+        successAlert.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      } else {
+        const data = await response.json().catch(() => ({}));
+        errorMsg.textContent = data.message || 'Une erreur est survenue. Veuillez réessayer ou nous contacter directement sur WhatsApp.';
+        errorAlert.style.display = 'flex';
+      }
+    } catch (err) {
+      errorMsg.textContent = 'Impossible de joindre le serveur. Contactez-nous directement via WhatsApp au +221 77 295 20 93.';
+      errorAlert.style.display = 'flex';
+    } finally {
+      btn.disabled = false;
+      spinner.style.display = 'none';
+      icon.style.display = 'inline';
+      text.textContent = 'Envoyer le message';
+    }
+  });
+
+  // Remove error class on input
+  document.querySelectorAll('.form-control').forEach(el => {
+    el.addEventListener('input', () => el.classList.remove('error'));
+  });
+</script>
+</body>
+</html>
+

@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="pageTitle">Fiche Produit – Jolof Papeterie</title>
+  <meta name="description" id="pageDesc" content="Fiche produit Jolof Papeterie – fournitures scolaires et de bureau de qualité à Dakar.">
+  <meta name="author" content="Jolof Papeterie">
+
+  <meta name="keywords" content="fournitures scolaires Dakar, papeterie Sénégal, matériel bureau Dakar">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" id="pageCanonical" href="https://www.jolofpapeterie.com/pages/product.html">
+
+  <!-- Open Graph (mis à jour dynamiquement) -->
+  <meta property="og:type" content="product">
+  <meta property="og:site_name" content="Jolof Papeterie">
+  <meta property="og:locale" content="fr_SN">
+  <meta property="og:image" id="ogImage" content="https://www.jolofpapeterie.com/assets/images/logo-jp.jpeg">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@JolofPapeterie">
+
+  <!-- hreflang -->
+  <link rel="alternate" hreflang="fr" href="https://www.jolofpapeterie.com/pages/product.html">
+  <link rel="alternate" hreflang="fr-SN" href="https://www.jolofpapeterie.com/pages/product.html">
+
+  <!-- JSON-LD produit – injecté dynamiquement par renderProduct() -->
+  <script id="productJsonLd" type="application/ld+json">{}</script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="../assets/css/main.css?v=20260623">
+  <link rel="stylesheet" href="../assets/css/premium.css">
+
+  <style>
+    /* ── Page hero / breadcrumb ──────────────────────────── */
+    .page-hero {
+      background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue-medium) 100%);
+      padding: 30px 0;
+      color: white;
+    }
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: .85rem;
+      color: rgba(255,255,255,.65);
+      flex-wrap: wrap;
+    }
+    .breadcrumb a { color: rgba(255,255,255,.65); transition: var(--transition); }
+    .breadcrumb a:hover { color: var(--orange-light); }
+    .breadcrumb .sep { opacity: .4; }
+    .breadcrumb .current { color: white; font-weight: 500; max-width: 280px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* ── Layout produit ──────────────────────────────────── */
+    .product-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: start;
+    }
+
+    /* ── Galerie ─────────────────────────────────────────── */
+    .product-gallery {}
+    .product-gallery__main {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--gray-100);
+      aspect-ratio: 1/1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      border: 1px solid var(--gray-200);
+      cursor: zoom-in;
+    }
+    .product-gallery__main img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 24px;
+      transition: transform .4s ease;
+    }
+    .product-gallery__main:hover img { transform: scale(1.06); }
+
+    .product-gallery__badge {
+      position: absolute;
+      top: 14px; left: 14px;
+      background: var(--orange);
+      color: white;
+      padding: 4px 12px;
+      border-radius: 50px;
+      font-size: .78rem;
+      font-weight: 700;
+    }
+
+    .gallery-thumbs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .gallery-thumb {
+      width: 70px;
+      height: 70px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 2px solid var(--gray-200);
+      cursor: pointer;
+      background: var(--gray-100);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+      flex-shrink: 0;
+    }
+    .gallery-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 6px;
+    }
+    .gallery-thumb:hover { border-color: var(--orange); }
+    .gallery-thumb.active { border-color: var(--blue-dark); box-shadow: 0 0 0 3px rgba(26,47,122,.12); }
+
+    /* Placeholder galerie vide */
+    .gallery-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--gray-400);
+    }
+    .gallery-placeholder i { font-size: 4rem; margin-bottom: 12px; }
+    .gallery-placeholder p { font-size: .88rem; }
+
+    /* ── Infos produit ───────────────────────────────────── */
+    .product-info {}
+
+    .product-info__brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(26,47,122,.08);
+      color: var(--blue-dark);
+      padding: 4px 14px;
+      border-radius: 50px;
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .5px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .product-info__title {
+      font-size: clamp(1.3rem, 2.5vw, 1.9rem);
+      color: var(--blue-dark);
+      line-height: 1.3;
+      margin-bottom: 14px;
+    }
+
+    .product-info__rating {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .product-info__rating .stars { color: #f59e0b; font-size: 1rem; letter-spacing: 2px; }
+    .product-info__rating .count { font-size: .85rem; color: var(--gray-500); }
+    .product-info__rating .score { font-size: .85rem; color: var(--gray-700); font-weight: 600; }
+
+    .product-info__price-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .product-info__price {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--blue-dark);
+    }
+    .product-info__old-price {
+      font-size: 1.1rem;
+      color: var(--gray-500);
+      text-decoration: line-through;
+    }
+    .product-info__discount {
+      background: var(--orange);
+      color: white;
+      padding: 3px 10px;
+      border-radius: 50px;
+      font-size: .8rem;
+      font-weight: 700;
+    }
+
+    .product-info__stock {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 50px;
+      font-size: .82rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    .product-info__stock.in-stock { background: rgba(40,167,69,.1); color: var(--success); }
+    .product-info__stock.low-stock { background: rgba(255,193,7,.15); color: #856404; }
+    .product-info__stock.out-stock { background: rgba(220,53,69,.1); color: var(--danger); }
+    .product-info__stock i { font-size: .6rem; }
+
+    .product-info__desc {
+      font-size: .93rem;
+      color: var(--gray-700);
+      line-height: 1.75;
+      margin-bottom: 24px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--gray-200);
+    }
+
+    /* Quantité */
+    .qty-selector {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      border: 1px solid var(--gray-300);
+      border-radius: 10px;
+      overflow: hidden;
+      width: fit-content;
+      margin-bottom: 20px;
+    }
+    .qty-btn {
+      width: 42px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--gray-100);
+      color: var(--gray-700);
+      font-size: 1rem;
+      transition: var(--transition);
+      flex-shrink: 0;
+    }
+    .qty-btn:hover { background: var(--blue-dark); color: white; }
+    .qty-input {
+      width: 56px;
+      height: 44px;
+      text-align: center;
+      border: none;
+      border-left: 1px solid var(--gray-300);
+      border-right: 1px solid var(--gray-300);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--gray-800);
+      outline: none;
+    }
+    /* Remove number input arrows */
+    .qty-input::-webkit-inner-spin-button,
+    .qty-input::-webkit-outer-spin-button { -webkit-appearance: none; }
+
+    /* CTA Buttons */
+    .product-cta {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .product-cta .btn { flex: 1; min-width: 160px; justify-content: center; }
+
+    .btn-whatsapp {
+      background: #25d366;
+      color: white;
+      box-shadow: 0 4px 14px rgba(37,211,102,.3);
+    }
+    .btn-whatsapp:hover { background: #1daa53; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(37,211,102,.4); }
+
+    /* Meta infos */
+    .product-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 20px;
+      border-top: 1px solid var(--gray-200);
+      font-size: .83rem;
+      color: var(--gray-600);
+    }
+    .product-meta span strong { color: var(--gray-800); }
+
+    /* ── Onglets ─────────────────────────────────────────── */
+    .product-tabs { margin-top: 60px; }
+    .tabs-nav {
+      display: flex;
+      border-bottom: 2px solid var(--gray-200);
+      gap: 0;
+      margin-bottom: 32px;
+      overflow-x: auto;
+    }
+    .tab-btn {
+      padding: 14px 28px;
+      font-size: .92rem;
+      font-weight: 600;
+      color: var(--gray-600);
+      border-bottom: 3px solid transparent;
+      margin-bottom: -2px;
+      transition: var(--transition);
+      white-space: nowrap;
+      background: none;
+      border-top: none;
+      border-left: none;
+      border-right: none;
+    }
+    .tab-btn:hover { color: var(--blue-dark); }
+    .tab-btn.active { color: var(--blue-dark); border-bottom-color: var(--orange); }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn .3s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Contenu description */
+    .tab-desc {
+      font-size: .93rem;
+      color: var(--gray-700);
+      line-height: 1.8;
+      max-width: 720px;
+    }
+    .tab-desc h4 { color: var(--blue-dark); margin: 20px 0 10px; font-size: 1rem; }
+    .tab-desc ul { padding-left: 20px; }
+    .tab-desc ul li { margin-bottom: 6px; list-style: disc; color: var(--gray-700); }
+
+    /* Tableau caractéristiques */
+    .specs-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .9rem;
+    }
+    .specs-table tr:nth-child(even) td { background: var(--gray-100); }
+    .specs-table td {
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--gray-200);
+      color: var(--gray-700);
+    }
+    .specs-table td:first-child {
+      font-weight: 600;
+      color: var(--blue-dark);
+      width: 220px;
+    }
+
+    /* Avis */
+    .reviews-summary {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      padding: 28px;
+      background: var(--gray-100);
+      border-radius: 12px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+    .reviews-summary__score {
+      text-align: center;
+    }
+    .reviews-summary__score .big { font-size: 3.5rem; font-weight: 800; color: var(--blue-dark); line-height: 1; }
+    .reviews-summary__score .stars { color: #f59e0b; font-size: 1.1rem; margin: 6px 0; }
+    .reviews-summary__score .nb { font-size: .83rem; color: var(--gray-500); }
+    .review-bars { flex: 1; min-width: 200px; }
+    .review-bar-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+      font-size: .82rem;
+      color: var(--gray-600);
+    }
+    .review-bar-row span:first-child { width: 42px; flex-shrink: 0; }
+    .review-bar-track { flex: 1; height: 6px; background: var(--gray-300); border-radius: 3px; overflow: hidden; }
+    .review-bar-fill { height: 100%; background: #f59e0b; border-radius: 3px; }
+    .review-card {
+      border: 1px solid var(--gray-200);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 16px;
+    }
+    .review-card__header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .review-card__author {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .review-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--blue-dark);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: .9rem;
+      flex-shrink: 0;
+    }
+    .review-card__stars { color: #f59e0b; font-size: .9rem; }
+    .review-card__date { font-size: .78rem; color: var(--gray-500); }
+    .review-card__text { font-size: .88rem; color: var(--gray-700); line-height: 1.65; }
+
+    /* ── Produits similaires ─────────────────────────────── */
+    .related-section { margin-top: 60px; }
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    /* ── Responsive ──────────────────────────────────────── */
+    @media (max-width: 900px) {
+      .product-layout { grid-template-columns: 1fr; gap: 30px; }
+      .related-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .related-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .product-cta { flex-direction: column; }
+      .product-cta .btn { width: 100%; }
+      .tabs-nav { gap: 0; }
+      .tab-btn { padding: 12px 16px; font-size: .82rem; }
+    }
+    @media (max-width: 400px) {
+      .related-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ── Loading skeleton ────────────────────────────────── */
+    .skeleton {
+      background: linear-gradient(90deg, var(--gray-200) 25%, var(--gray-100) 50%, var(--gray-200) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite;
+      border-radius: 8px;
+    }
+    @keyframes shimmer { to { background-position: -200% 0; } }
+
+    /* ── Not found ───────────────────────────────────────── */
+    .product-not-found {
+      text-align: center;
+      padding: 80px 20px;
+    }
+    .product-not-found i { font-size: 4rem; color: var(--gray-300); margin-bottom: 20px; display: block; }
+    .product-not-found h2 { margin-bottom: 12px; }
+    .product-not-found p { color: var(--gray-500); margin-bottom: 28px; }
+
+    /* ── Lightbox ─────────────────────────────────────────── */
+    #jp-lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.92);
+      z-index: 19999;
+      align-items: center;
+      justify-content: center;
+      cursor: zoom-out;
+    }
+    #jp-lightbox.open { display: flex; }
+    #jp-lightbox img {
+      max-width: 90vw;
+      max-height: 88vh;
+      object-fit: contain;
+      border-radius: 8px;
+      box-shadow: 0 20px 80px rgba(0,0,0,.6);
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+    #jp-lightbox-close {
+      position: fixed;
+      top: 20px; right: 24px;
+      font-size: 2rem;
+      color: #fff;
+      cursor: pointer;
+      background: rgba(255,255,255,.1);
+      border-radius: 50%;
+      width: 44px; height: 44px;
+      display: flex; align-items: center; justify-content: center;
+      transition: background .2s;
+    }
+    #jp-lightbox-close:hover { background: rgba(255,255,255,.25); }
+    #jp-lightbox-prev, #jp-lightbox-next {
+      position: fixed;
+      top: 50%; transform: translateY(-50%);
+      font-size: 1.5rem; color: #fff;
+      background: rgba(255,255,255,.12);
+      border-radius: 50%;
+      width: 50px; height: 50px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      transition: background .2s;
+    }
+    #jp-lightbox-prev { left: 16px; }
+    #jp-lightbox-next { right: 16px; }
+    #jp-lightbox-prev:hover, #jp-lightbox-next:hover { background: rgba(255,255,255,.3); }
+
+  </style>
+</head>
+<body>
+
+<!-- ===================== TOPBAR ===================== -->
+<div class="topbar">
+  <div class="container">
+    <div class="flex-between">
+      <div class="flex-gap">
+        <span><i class="fas fa-map-marker-alt"></i> Marché Colobane, Dakar</span>
+        <span class="topbar__sep" style="width:1px;height:14px;background:rgba(255,255,255,.3)"></span>
+        <span><i class="fas fa-clock"></i> Lun–Sam : 08h00 – 19h00</span>
+      </div>
+      <div class="flex-gap">
+        <a href="tel:+221772952093"><i class="fas fa-phone"></i> +221 77 295 20 93</a>
+        <span class="topbar__sep" style="width:1px;height:14px;background:rgba(255,255,255,.3)"></span>
+        <a href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== HEADER ===================== -->
+<header class="header">
+  <div class="navbar">
+    <div class="container">
+      <button class="hamburger" id="hamburgerBtn" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <a href="../index.html" class="navbar__logo">
+        <img src="../assets/images/logo-jp.jpeg" alt="Jolof Papeterie Logo" loading="eager">
+        <div class="navbar__logo-text">
+          <span class="brand">Jolof Papeterie</span>
+          <span class="slogan">Qualité & Proximité</span>
+        </div>
+      </a>
+      <div class="navbar__search">
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="Rechercher un produit, une marque…" aria-label="Recherche">
+          <button onclick="handleSearch()" aria-label="Lancer la recherche"><i class="fas fa-search"></i></button>
+        </div>
+      </div>
+      <div class="navbar__actions">
+        <a href="shop.html" class="nav-icon-btn">
+          <i class="fas fa-store"></i>
+          <span>Boutique</span>
+        </a>
+        <button class="nav-icon-btn" id="cartToggle" aria-label="Panier">
+          <i class="fas fa-shopping-cart"></i>
+          <span>Panier</span>
+          <span class="badge" id="cartBadge">0</span>
+        </button>
+        <a href="https://wa.me/221772952093?text=Bonjour%20Jolof%20Papeterie%2C%20je%20souhaite%20passer%20une%20commande." target="_blank" class="nav-icon-btn btn-whatsapp-nav">
+          <i class="fab fa-whatsapp"></i>
+          <span>Commander</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Nav Menu -->
+  <nav class="nav-menu" aria-label="Navigation principale">
+    <div class="container">
+      <div class="nav-menu__item">
+        <a href="../index.html" class="nav-menu__link"><i class="fas fa-home"></i> Accueil</a>
+      </div>
+      <div class="nav-menu__item">
+        <a href="shop.html" class="nav-menu__link active">Boutique <i class="fas fa-chevron-down"></i></a>
+        <div class="dropdown">
+          <a href="shop.html?cat=ecriture">Écriture & Stylos</a>
+          <a href="shop.html?cat=cahiers">Cahiers & Papier</a>
+          <a href="shop.html?cat=organisation">Organisation & Bureau</a>
+          <a href="shop.html?cat=informatique">Bureautique Informatique</a>
+          <a href="shop.html?cat=tampons">Tampons & Notes</a>
+          <a href="shop.html?cat=sacs">Sacs & Cartables</a>
+          <a href="shop.html">Voir tout le catalogue</a>
+        </div>
+      </div>
+      <div class="nav-menu__item">
+        <a href="categories.html" class="nav-menu__link">Catégories</a>
+      </div>
+      <div class="nav-menu__item">
+        <a href="brands.html" class="nav-menu__link">Nos Marques</a>
+      </div>
+      <div class="nav-menu__item">
+        <a href="about.html" class="nav-menu__link">À Propos</a>
+      </div>
+      <div class="nav-menu__item">
+        <a href="blog.html" class="nav-menu__link">Conseils</a>
+      </div>
+      <div class="nav-menu__item">
+        <a href="contact.html" class="nav-menu__link">Contact</a>
+      </div>
+      <div class="nav-menu__item">
+        <a href="partners.html" class="nav-menu__link">Partenaires</a>
+      </div>
+      <div class="nav-menu__item nav-menu__promo" style="margin-left:auto">
+        <a href="shop.html?sale=true" class="nav-menu__link"><i class="fas fa-tag"></i> Promotions</a>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<!-- ===================== MOBILE MENU ===================== -->
+<div class="mobile-menu-overlay" id="mobileOverlay"></div>
+<div class="mobile-menu" id="mobileMenu">
+  <div class="mobile-menu__header">
+    <img src="../assets/images/logo-jp.jpeg" alt="Jolof Papeterie">
+    <button class="mobile-close" id="mobileClose"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="mobile-menu__search">
+    <input type="text" placeholder="Rechercher…" onkeyup="if(event.key==='Enter') handleSearch()">
+  </div>
+  <nav class="mobile-menu__nav">
+    <a href="../index.html"><i class="fas fa-home"></i> Accueil</a>
+    <a href="shop.html"><i class="fas fa-store"></i> Boutique</a>
+    <a href="categories.html"><i class="fas fa-th-large"></i> Catégories</a>
+    <a href="brands.html"><i class="fas fa-award"></i> Nos Marques</a>
+    <a href="about.html"><i class="fas fa-info-circle"></i> À Propos</a>
+    <a href="blog.html"><i class="fas fa-blog"></i> Conseils</a>
+    <a href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
+    <a href="faq.html"><i class="fas fa-question-circle"></i> FAQ</a>
+    <a href="partners.html"><i class="fas fa-handshake"></i> Partenaires</a>
+    <a href="shop.html?sale=true" style="color:var(--orange)"><i class="fas fa-tag"></i> Promotions</a>
+  </nav>
+  <div class="mobile-menu__footer">
+    <a href="tel:+221772952093" class="btn btn-secondary btn-block" style="margin-bottom:10px"><i class="fas fa-phone"></i> +221 77 295 20 93</a>
+    <a href="https://wa.me/221772952093" target="_blank" class="btn btn-whatsapp btn-block"><i class="fab fa-whatsapp"></i> Commander sur WhatsApp</a>
+  </div>
+</div>
+
+<!-- ===================== PAGE HERO ===================== -->
+<div class="page-hero">
+  <div class="container">
+    <div class="breadcrumb" id="breadcrumbNav">
+      <a href="../index.html"><i class="fas fa-home"></i> Accueil</a>
+      <span class="sep"><i class="fas fa-chevron-right" style="font-size:.65rem"></i></span>
+      <a href="shop.html">Boutique</a>
+      <span class="sep"><i class="fas fa-chevron-right" style="font-size:.65rem"></i></span>
+      <span class="current" id="breadcrumbProduct">Produit</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== CONTENU PRODUIT ===================== -->
+<div class="section" style="padding-top:40px;background:#f4f7fc">
+  <div class="container">
+
+    <!-- Zone produit dynamique -->
+    <div id="productContent">
+      <!-- Rempli par le script -->
+      <div style="text-align:center;padding:60px 0">
+        <div class="skeleton" style="width:100px;height:100px;border-radius:50%;margin:0 auto 20px"></div>
+        <div class="skeleton" style="width:300px;height:24px;margin:0 auto 12px;border-radius:6px"></div>
+        <div class="skeleton" style="width:200px;height:16px;margin:0 auto;border-radius:6px"></div>
+      </div>
+    </div>
+
+    <!-- Onglets produit -->
+    <div class="product-tabs" id="productTabs" style="display:none">
+      <div class="tabs-nav">
+        <button class="tab-btn active" onclick="switchTab('description', this)">
+          <i class="fas fa-align-left" style="margin-right:6px"></i>Description
+        </button>
+        <button class="tab-btn" onclick="switchTab('specs', this)">
+          <i class="fas fa-list-ul" style="margin-right:6px"></i>Caractéristiques
+        </button>
+        <button class="tab-btn" onclick="switchTab('reviews', this)">
+          <i class="fas fa-star" style="margin-right:6px"></i>Avis clients
+          <span id="reviewCountBadge" style="background:var(--orange);color:white;border-radius:50px;padding:1px 7px;font-size:.72rem;margin-left:6px">0</span>
+        </button>
+      </div>
+
+      <!-- Onglet Description -->
+      <div class="tab-panel active" id="tab-description">
+        <div class="tab-desc" id="tabDescContent">
+          <!-- Rempli dynamiquement -->
+        </div>
+      </div>
+
+      <!-- Onglet Caractéristiques -->
+      <div class="tab-panel" id="tab-specs">
+        <table class="specs-table" id="specsTable">
+          <!-- Rempli dynamiquement -->
+        </table>
+      </div>
+
+      <!-- Onglet Avis -->
+      <div class="tab-panel" id="tab-reviews">
+        <div id="reviewsContent">
+          <!-- Rempli dynamiquement -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Produits similaires -->
+    <div class="related-section" id="relatedSection" style="display:none">
+      <span class="section-badge">Vous aimerez aussi</span>
+      <h2 class="section-title" style="text-align:left;margin-bottom:24px">Produits similaires</h2>
+      <div class="related-grid" id="relatedGrid">
+        <!-- Rempli dynamiquement -->
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===================== NEWSLETTER ===================== -->
+<section class="newsletter">
+  <div class="container">
+    <div class="newsletter__inner">
+      <span class="section-badge" style="background:rgba(244,121,32,.25);color:var(--orange-light);margin-bottom:16px">Newsletter</span>
+      <h2>Restez informé des nouveautés</h2>
+      <p>Inscrivez-vous pour recevoir nos offres exclusives et annonces de nouveaux produits.</p>
+      <form class="newsletter__form" onsubmit="handleNewsletter(event)">
+        <input type="email" placeholder="Votre adresse email" required>
+        <button type="submit"><i class="fas fa-paper-plane"></i> S'inscrire</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <div class="logo">
+          <img src="../assets/images/logo-jp.jpeg" alt="Jolof Papeterie">
+          <div class="logo-text">
+            <div class="name">Jolof Papeterie</div>
+            <div class="sub">Qualité & Proximité</div>
+          </div>
+        </div>
+        <p>Votre spécialiste en fournitures scolaires, matériel de bureau et consommables informatiques à Dakar. Des produits de qualité, disponibles toute l'année.</p>
+        <div class="footer__social">
+          <a href="#" class="social-btn" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="https://wa.me/221772952093" target="_blank" class="social-btn" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+          <a href="#" class="social-btn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+
+      <div class="footer__col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="../index.html"><i class="fas fa-chevron-right"></i> Accueil</a></li>
+          <li><a href="shop.html"><i class="fas fa-chevron-right"></i> Boutique</a></li>
+          <li><a href="categories.html"><i class="fas fa-chevron-right"></i> Catégories</a></li>
+          <li><a href="brands.html"><i class="fas fa-chevron-right"></i> Nos Marques</a></li>
+          <li><a href="about.html"><i class="fas fa-chevron-right"></i> À Propos</a></li>
+          <li><a href="blog.html"><i class="fas fa-chevron-right"></i> Conseils</a></li>
+          <li><a href="contact.html"><i class="fas fa-chevron-right"></i> Contact</a></li>
+          <li><a href="faq.html"><i class="fas fa-chevron-right"></i> FAQ</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h4>Catégories</h4>
+        <ul>
+          <li><a href="shop.html?cat=ecriture"><i class="fas fa-chevron-right"></i> Écriture</a></li>
+          <li><a href="shop.html?cat=cahiers"><i class="fas fa-chevron-right"></i> Cahiers & Papier</a></li>
+          <li><a href="shop.html?cat=organisation"><i class="fas fa-chevron-right"></i> Organisation</a></li>
+          <li><a href="shop.html?cat=informatique"><i class="fas fa-chevron-right"></i> Bureautique</a></li>
+          <li><a href="shop.html?cat=surligneurs"><i class="fas fa-chevron-right"></i> Surligneurs</a></li>
+          <li><a href="shop.html?cat=accessoires"><i class="fas fa-chevron-right"></i> Accessoires</a></li>
+          <li><a href="shop.html?cat=tampons"><i class="fas fa-chevron-right"></i> Tampons</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h4>Contactez-nous</h4>
+        <div class="footer__contact-item">
+          <i class="fas fa-map-marker-alt"></i>
+          <p>Marché Colobane, Dakar, Sénégal</p>
+        </div>
+        <div class="footer__contact-item">
+          <i class="fas fa-phone"></i>
+          <p><a href="tel:+221772952093">+221 77 295 20 93</a></p>
+        </div>
+        <div class="footer__contact-item">
+          <i class="fab fa-whatsapp"></i>
+          <p><a href="https://wa.me/221772952093" target="_blank">Commander sur WhatsApp</a></p>
+        </div>
+        <div class="footer__contact-item">
+          <i class="fas fa-clock"></i>
+          <p>Lun–Sam : 08h00 – 19h00</p>
+        </div>
+        <div class="footer__contact-item">
+          <i class="fas fa-globe"></i>
+          <p><a href="https://www.jolofpapeterie.com" target="_blank">www.jolofpapeterie.com</a></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <p>&copy; 2024 Jolof Papeterie. Tous droits réservés.</p>
+      <div style="display:flex;gap:20px;flex-wrap:wrap">
+        <a href="mentions-legales.html">Mentions légales</a>
+        <a href="politique-confidentialite.html">Confidentialité</a>
+        <a href="cgv.html">CGV</a>
+      </div>
+      <p>Conçu avec <i class="fas fa-heart" style="color:var(--orange)"></i> à Dakar, Sénégal</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ===================== WhatsApp Float ===================== -->
+<a href="https://wa.me/221772952093?text=Bonjour%20Jolof%20Papeterie%2C%20je%20souhaite%20avoir%20des%20informations." target="_blank" class="whatsapp-float" id="waFloat" aria-label="Contacter sur WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+  <span class="whatsapp-tooltip">Commander sur WhatsApp</span>
+</a>
+
+<!-- Scroll Top -->
+<button class="scroll-top" id="scrollTop" aria-label="Retour en haut"><i class="fas fa-chevron-up"></i></button>
+
+<!-- Cart Overlay & Sidebar -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-sidebar__header">
+    <h3><i class="fas fa-shopping-cart"></i> Mon Panier</h3>
+    <button class="cart-close" onclick="closeCart()"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="cart-sidebar__items" id="cartItems">
+    <div class="cart-empty">
+      <i class="fas fa-shopping-cart"></i>
+      <p>Votre panier est vide</p>
+      <a href="shop.html" class="btn btn-primary btn-sm" style="margin-top:16px" onclick="closeCart()">Voir la boutique</a>
+    </div>
+  </div>
+  <div class="cart-sidebar__footer">
+    <div class="cart-total">
+      <span>Total</span>
+      <span id="cartTotal">0 FCFA</span>
+    </div>
+    <a href="cart.html" class="btn btn-secondary btn-block" style="margin-bottom:10px">
+      <i class="fas fa-shopping-cart"></i> Voir le panier
+    </a>
+    <a href="https://wa.me/221772952093" target="_blank" class="btn btn-whatsapp btn-block" id="whatsappOrderBtn">
+      <i class="fab fa-whatsapp"></i> Commander sur WhatsApp
+    </a>
+  </div>
+</div>
+
+<!-- JS -->
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav" id="bottomNav">
+  <a href="../index.html" class="bottom-nav__item" data-page="home"><i class="fas fa-home"></i><span>Accueil</span></a>
+  <a href="./shop.html" class="bottom-nav__item" data-page="shop"><i class="fas fa-store"></i><span>Boutique</span></a>
+  <a href="./cart.html" class="bottom-nav__item" data-page="cart"><i class="fas fa-shopping-cart"></i><span>Panier</span><span class="bottom-nav__badge" id="bnCartBadge"></span></a>
+  <button class="bottom-nav__item" onclick="document.getElementById('searchInput')?.focus();window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-search"></i><span>Chercher</span></button>
+  <button class="bottom-nav__item" onclick="openMobileMenu()"><i class="fas fa-bars"></i><span>Menu</span></button>
+</nav>
+<script src="../assets/js/main.js?v=20260623"></script>
+<script src="../assets/js/chatbot.js"></script>
+<script src="../assets/js/shop.js"></script>
+<script>
+/* ══════════════════════════════════════════════════════════
+   FICHE PRODUIT – product.html
+   Lecture de l'ID depuis l'URL → affichage dynamique
+══════════════════════════════════════════════════════════ */
+
+/* ── Helpers ──────────────────────────────────────────── */
+function stars(n, total = 5) {
+  let s = '';
+  for (let i = 1; i <= total; i++) {
+    s += `<i class="fas fa-star" style="color:${i <= n ? '#f59e0b' : 'var(--gray-300)'}"></i>`;
+  }
+  return s;
+}
+
+function catLabel(cat) {
+  const map = {
+    ecriture: 'Écriture & Stylos', surligneurs: 'Surligneurs',
+    cahiers: 'Cahiers', papier: 'Papier', organisation: 'Organisation & Bureau',
+    correction: 'Correction', accessoires: 'Accessoires', mesures: 'Mesures & Traçage',
+    tampons: 'Tampons & Notes', informatique: 'Bureautique Informatique',
+  };
+  return map[cat] || cat;
+}
+
+/* ── Onglets ──────────────────────────────────────────── */
+function switchTab(id, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+/* ── Galerie ──────────────────────────────────────────── */
+function setMainImage(src, thumbEl) {
+  const mainImg = document.getElementById('mainProductImg');
+  if (mainImg) mainImg.src = src;
+  document.querySelectorAll('.gallery-thumb').forEach(t => t.classList.remove('active'));
+  if (thumbEl) thumbEl.classList.add('active');
+}
+
+/* ── Quantité ─────────────────────────────────────────── */
+function changeQty(delta) {
+  const input = document.getElementById('qtyInput');
+  if (!input) return;
+  let val = parseInt(input.value) || 1;
+  val = Math.max(1, Math.min(99, val + delta));
+  input.value = val;
+}
+
+/* ── Ajouter au panier (fiche produit) ───────────────── */
+function addProductToCart(id, name, price, image) {
+  const qty = parseInt(document.getElementById('qtyInput')?.value) || 1;
+  if (typeof addToCart === 'function') {
+    addToCart(id, name, price, image, qty);
+  }
+}
+
+/* ── Génère descriptions & specs fictives cohérentes ─── */
+function getProductDescription(p) {
+  const descs = {
+    ecriture:     `Ce produit ${p.brand} offre une qualité d'écriture exceptionnelle grâce à sa technologie d'encre avancée. Ergonomique et précis, il est idéal pour une utilisation quotidienne scolaire ou professionnelle. La conception robuste garantit une longue durée de vie même en usage intensif.`,
+    surligneurs:  `Ces surligneurs ${p.brand} offrent des couleurs vives et lumineuses pour annoter vos documents sans effort. L'encre à base d'eau est propre, non toxique et sèche rapidement pour éviter les bavures. La pointe biseautée permet un trait régulier et précis.`,
+    cahiers:      `Ce cahier ${p.brand} est fabriqué avec un papier de haute qualité, blanc et lisse, offrant un confort d'écriture exceptionnel. La couverture robuste protège efficacement vos notes. Conforme aux exigences scolaires et professionnelles françaises.`,
+    papier:       `Cette ramette de papier ${p.brand} est reconnue pour sa blancheur, sa régularité et sa compatibilité avec tous types d'imprimantes. Le grammage de 80g assure une excellente opacité et évite les transparences. Idéale pour des impressions professionnelles de qualité.`,
+    organisation: `Ce produit ${p.brand} est conçu pour optimiser votre espace de travail et faciliter le classement de vos documents. Sa construction solide garantit une utilisation durable. Le design élégant s'intègre parfaitement dans tout environnement professionnel.`,
+    correction:   `Cette solution de correction ${p.brand} permet d'effacer proprement sans laisser de traces. Sa formule douce respecte le papier tout en offrant une efficacité maximale. Compatible avec tous types de stylos et de crayons.`,
+    accessoires:  `Cet accessoire ${p.brand} est fabriqué selon des standards de qualité élevés pour garantir précision et durabilité. Sa conception ergonomique facilite une utilisation confortable, même lors de sessions prolongées.`,
+    mesures:      `Cet instrument de mesure ${p.brand} garantit une précision optimale pour tous vos travaux de traçage. La qualité des matériaux assure une durée de vie exceptionnelle. Conforme aux exigences scolaires et professionnelles.`,
+    tampons:      `Ce tampon ${p.brand} est conçu pour une impression nette et durable. Simple d'utilisation, il peut être rechargé en encre facilement. Idéal pour une utilisation régulière en environnement professionnel.`,
+    informatique: `Ce consommable ${p.brand} est 100% compatible avec votre matériel. La qualité d'impression est garantie : textes nets, couleurs fidèles, rendus professionnels. Longue durée de vie certifiée pour un coût à la page optimisé.`,
+  };
+  return descs[p.cat] || `${p.name} est un produit de qualité premium de la marque ${p.brand}, disponible chez Jolof Papeterie à Dakar. Qualité garantie, prix compétitif, livraison rapide.`;
+}
+
+function getProductSpecs(p) {
+  const base = [
+    { label: 'Référence', value: `JP-${String(p.id).slice(-6).toUpperCase()}` },
+    { label: 'Marque', value: p.brand },
+    { label: 'Catégorie', value: catLabel(p.cat) },
+    { label: 'Prix unitaire', value: `${p.price.toLocaleString()} FCFA` },
+    { label: 'Stock', value: p.stock > 10 ? 'En stock' : p.stock > 0 ? `Stock limité (${p.stock} unités)` : 'Rupture de stock' },
+    { label: 'Note clients', value: `${p.rating}/5 (${p.numReviews} avis)` },
+  ];
+  if (p.oldPrice) {
+    base.push({ label: 'Prix barré', value: `${p.oldPrice.toLocaleString()} FCFA` });
+    base.push({ label: 'Économie', value: `${(p.oldPrice - p.price).toLocaleString()} FCFA (-${Math.round((1 - p.price / p.oldPrice) * 100)}%)` });
+  }
+  if (p.tags && p.tags.length) {
+    base.push({ label: 'Mots-clés', value: p.tags.join(', ') });
+  }
+  return base;
+}
+
+function buildReviews(p) {
+  // Avis simulés basés sur la note et le nombre de reviews du produit
+  const reviewSamples = [
+    { initials: 'AM', name: 'Aminata M.', role: 'Directrice d\'école, Dakar', text: `Produit de très bonne qualité, conforme à la description. Je recommande vivement ${p.brand} chez Jolof Papeterie !`, stars: 5, date: 'Mars 2024' },
+    { initials: 'OD', name: 'Ousmane D.', role: 'Responsable achats, PME', text: `Excellent rapport qualité-prix. Livraison rapide et emballage soigné. Ce produit est devenu indispensable dans notre bureau.`, stars: p.rating, date: 'Février 2024' },
+    { initials: 'FK', name: 'Fatou K.', role: 'Enseignante, Parcelles Assainies', text: `Je commande régulièrement chez Jolof Papeterie. La qualité est toujours au rendez-vous. Très contente de cet achat.`, stars: Math.min(5, p.rating + 0), date: 'Janvier 2024' },
+  ];
+  return reviewSamples.slice(0, Math.min(3, Math.ceil(p.numReviews / 8)));
+}
+
+/* ── Rendu produit similaires ─────────────────────────── */
+async function renderRelated(product) {
+  const section = document.getElementById('relatedSection');
+  const grid    = document.getElementById('relatedGrid');
+  if (!section || !grid) return;
+  section.style.display = 'block';
+  grid.innerHTML = [1,2,3,4].map(() =>
+    '<div class="product-card" style="background:#fff;border-radius:14px;border:1px solid #e8edf5;padding:12px"><div style="height:160px;border-radius:10px;margin-bottom:12px;background:linear-gradient(90deg,#f0f2f5 25%,#e8ebf0 50%,#f0f2f5 75%);background-size:400px 100%;animation:shimmer 1.4s infinite"></div><div style="height:11px;border-radius:4px;background:#eee;margin-bottom:7px;width:80%"></div><div style="height:14px;border-radius:4px;background:#eee;width:50%"></div></div>'
+  ).join('');
+  try {
+    const res = await fetch('https://www.jolofpapeterie.com/api/products?limit=8&sort=newest' + (product.cat ? '&category=' + product.cat : ''));
+    const data = await res.json();
+    const all = (data.data || []).filter(p => String(p._id) !== String(product.id)).slice(0, 4);
+    if (!all.length) { section.style.display = 'none'; return; }
+    grid.innerHTML = all.map(p => {
+      const img   = p.mainImage || (p.images && p.images[0]) || '../assets/images/placeholder.svg';
+      const name  = (p.name || '').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      const brand = (p.brand && typeof p.brand === 'object' ? p.brand.name : (p.brand || ''));
+      const price = (p.price || 0).toLocaleString();
+      const old   = p.comparePrice && p.comparePrice > p.price;
+      return '<a href="product.html?id=' + p._id + '" style="text-decoration:none;color:inherit;display:block" class="product-card">' +
+        (old ? '<div class="product-card__badge sale">Promo</div>' : '') +
+        '<div class="product-card__img-wrap"><img src="' + img + '" alt="' + name + '" class="product-card__img" loading="lazy" onerror="this.src=&apos;../assets/images/placeholder.svg&apos;"></div>' +
+        '<div class="product-card__body"><div class="product-card__brand">' + brand + '</div><div class="product-card__name">' + name + '</div>' +
+        '<div class="product-card__price"><span class="current">' + price + ' FCFA</span>' + (old ? '<span class="old">' + (p.comparePrice||0).toLocaleString() + ' FCFA</span>' : '') + '</div></div></a>';
+    }).join('');
+  } catch(e) { section.style.display = 'none'; }
+}
+
+/* ── Rendu principal de la fiche produit ─────────────── */
+function renderProduct(p) {
+  const container = document.getElementById('productContent');
+
+  // Breadcrumb
+  document.getElementById('breadcrumbProduct').textContent = p.name;
+  const catLink = document.createElement('a');
+
+  // Titre & meta page
+  document.title = `${p.name} – ${p.brand} | Jolof Papeterie Dakar`;
+  const desc = `Achetez ${p.name} de ${p.brand} chez Jolof Papeterie Dakar. ${p.price.toLocaleString()} FCFA. Livraison rapide dans tout Dakar, Sénégal.`;
+  document.getElementById('pageDesc').content = desc;
+
+  // Canonical & OG dynamiques
+  const pageUrl = `https://www.jolofpapeterie.com/pages/product.html?id=${p.id}`;
+  const canonical = document.getElementById('pageCanonical');
+  if (canonical) canonical.href = pageUrl;
+  const ogImage = document.getElementById('ogImage');
+  if (ogImage && p.image) ogImage.content = p.image.startsWith('http') ? p.image : `https://www.jolofpapeterie.com${p.image}`;
+
+  // JSON-LD Product (Schema.org)
+  const availability = p.stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock';
+  const productSchema = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": p.name,
+    "description": desc,
+    "image": p.image && !p.image.startsWith('http') ? `https://www.jolofpapeterie.com${p.image}` : (p.image || ''),
+    "brand": { "@type": "Brand", "name": p.brand || 'Jolof Papeterie' },
+    "sku": `JP-${p.id}`,
+    "offers": {
+      "@type": "Offer",
+      "url": pageUrl,
+      "priceCurrency": "XOF",
+      "price": String(p.price),
+      "availability": availability,
+      "seller": {
+        "@type": "Organization",
+        "name": "Jolof Papeterie",
+        "url": "https://www.jolofpapeterie.com"
+      },
+      "areaServed": { "@type": "Country", "name": "Sénégal" }
+    },
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type":"ListItem","position":1,"name":"Accueil","item":"https://www.jolofpapeterie.com/"},
+        {"@type":"ListItem","position":2,"name":"Boutique","item":"https://www.jolofpapeterie.com/pages/shop.html"},
+        {"@type":"ListItem","position":3,"name": p.name,"item": pageUrl}
+      ]
+    }
+  };
+  if (p.rating) {
+    productSchema.aggregateRating = {
+      "@type": "AggregateRating",
+      "ratingValue": String(p.rating),
+      "bestRating": "5",
+      "reviewCount": String(p.numReviews || 1)
+    };
+  }
+  const ldScript = document.getElementById('productJsonLd');
+  if (ldScript) ldScript.textContent = JSON.stringify(productSchema);
+
+  // Badge stock
+  const stockClass = p.stock > 10 ? 'in-stock' : p.stock > 0 ? 'low-stock' : 'out-stock';
+  const stockLabel = p.stock > 10
+    ? `<i class="fas fa-circle"></i> En stock (${p.stock} disponibles)`
+    : p.stock > 0
+      ? `<i class="fas fa-circle"></i> Stock limité – ${p.stock} restant(s)`
+      : `<i class="fas fa-circle"></i> Rupture de stock`;
+
+  // Prix
+  const priceHtml = p.oldPrice
+    ? `<span class="product-info__price">${p.price.toLocaleString()} FCFA</span>
+       <span class="product-info__old-price">${p.oldPrice.toLocaleString()} FCFA</span>
+       <span class="product-info__discount">-${Math.round((1 - p.price / p.oldPrice) * 100)}%</span>`
+    : `<span class="product-info__price">${p.price.toLocaleString()} FCFA</span>`;
+
+  // Description courte
+  const shortDesc = getProductDescription(p);
+
+  // WhatsApp link produit
+  const waText = encodeURIComponent(`Bonjour Jolof Papeterie, je souhaite commander :\n\n*${p.name}*\nMarque : ${p.brand}\nPrix : ${p.price.toLocaleString()} FCFA\n\nMerci de confirmer la disponibilité.`);
+  const waLink = `https://wa.me/221772952093?text=${waText}`;
+
+  // Images galerie : utiliser toutes les images du produit
+  const images = (p.images && p.images.length > 0)
+    ? [...new Set([p.image, ...p.images].filter(Boolean))]
+    : [p.image || '../assets/images/placeholder.svg'];
+
+  const thumbsHtml = images.map((img, i) => `
+    <div class="gallery-thumb ${i === 0 ? 'active' : ''}" onclick="setMainImage('${img}', this)" role="button" tabindex="0">
+      <img src="${img}" alt="${p.name} – vue ${i + 1}" loading="lazy" onerror="this.src=&apos;../assets/images/placeholder.svg&apos;">
+    </div>
+  `).join('');
+
+  // HTML principal
+  container.innerHTML = `
+    <div class="product-layout">
+
+      <!-- ── Galerie ─────────────────────────── -->
+      <div class="product-gallery">
+        <div class="product-gallery__main" title="Cliquer pour agrandir" onclick="openLightbox(this.querySelector('img').src)">
+          ${p.oldPrice ? '<div class="product-gallery__badge">Promo</div>' : p.featured ? '<div class="product-gallery__badge" style="background:var(--blue-dark)">Populaire</div>' : ''}
+          <img id="mainProductImg"
+               src="${p.image}"
+               alt="${p.name}"
+               onerror="this.src=&apos;../assets/images/placeholder.svg&apos;"
+               style="max-height:420px">
+        </div>
+        <div class="gallery-thumbs">
+          ${thumbsHtml}
+        </div>
+      </div>
+
+      <!-- ── Informations ────────────────────── -->
+      <div class="product-info">
+
+        <a href="shop.html?brand=${p.brandId}" class="product-info__brand-badge">
+          <i class="fas fa-award"></i> ${p.brand}
+        </a>
+
+        <h1 class="product-info__title">${p.name}</h1>
+
+        <div class="product-info__rating">
+          <span class="stars">${stars(p.rating)}</span>
+          <span class="score">${p.rating}.0</span>
+          <span class="count">(${p.numReviews} avis)</span>
+          <a href="#tab-reviews" onclick="switchTab('reviews', document.querySelectorAll('.tab-btn')[2])" style="font-size:.82rem;color:var(--blue-dark);margin-left:4px">Voir les avis</a>
+        </div>
+
+        <div class="product-info__price-wrap">
+          ${priceHtml}
+        </div>
+
+        <span class="product-info__stock ${stockClass}">${stockLabel}</span>
+
+        <p class="product-info__desc">${shortDesc}</p>
+
+        <!-- Quantité -->
+        <div style="margin-bottom:8px;font-size:.85rem;font-weight:600;color:var(--gray-700)">Quantité</div>
+        <div class="qty-selector">
+          <button class="qty-btn" onclick="changeQty(-1)" aria-label="Diminuer">
+            <i class="fas fa-minus"></i>
+          </button>
+          <input type="number" class="qty-input" id="qtyInput" value="1" min="1" max="99" aria-label="Quantité">
+          <button class="qty-btn" onclick="changeQty(1)" aria-label="Augmenter">
+            <i class="fas fa-plus"></i>
+          </button>
+        </div>
+
+        <!-- CTA -->
+        <div class="product-cta">
+          <button class="btn btn-secondary" onclick="addProductToCart(${p.id}, '${p.name.replace(/'/g,"\\'")}', ${p.price}, '${p.image}')">
+            <i class="fas fa-cart-plus"></i> Ajouter au panier
+          </button>
+          <a href="${waLink}" target="_blank" class="btn btn-whatsapp">
+            <i class="fab fa-whatsapp"></i> Commander sur WhatsApp
+          </a>
+        </div>
+
+        <!-- Méta -->
+        <div class="product-meta">
+          <span><strong>Catégorie :</strong>
+            <a href="shop.html?cat=${p.cat}" style="color:var(--blue-dark)"> ${catLabel(p.cat)}</a>
+          </span>
+          <span><strong>Marque :</strong>
+            <a href="shop.html?brand=${p.brandId}" style="color:var(--blue-dark)"> ${p.brand}</a>
+          </span>
+          <span><strong>Référence :</strong> JP-${String(p.id).slice(-6).toUpperCase()}</span>
+          ${p.tags && p.tags.length ? `<span><strong>Tags :</strong> ${p.tags.map(t => `<a href="shop.html?search=${t}" style="color:var(--blue-dark)">${t}</a>`).join(', ')}</span>` : ''}
+        </div>
+
+        <!-- Partage -->
+        <div style="margin-top:20px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <span style="font-size:.82rem;color:var(--gray-500);font-weight:500">Partager :</span>
+          <a href="https://wa.me/?text=${encodeURIComponent(`Découvrez ce produit sur Jolof Papeterie : ${p.name} – ${p.price.toLocaleString()} FCFA`)}" target="_blank" style="color:#25d366;font-size:1.2rem"><i class="fab fa-whatsapp"></i></a>
+          <a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}" target="_blank" style="color:#1877f2;font-size:1.2rem"><i class="fab fa-facebook-f"></i></a>
+          <button onclick="navigator.clipboard.writeText(window.location.href).then(() => alert('Lien copié !'))" style="font-size:.8rem;color:var(--gray-500);border:1px solid var(--gray-300);border-radius:6px;padding:4px 10px">
+            <i class="fas fa-link"></i> Copier le lien
+          </button>
+        </div>
+
+      </div>
+    </div>
+  `;
+
+  // Mise à jour WhatsApp float
+  const waFloat = document.getElementById('waFloat');
+  if (waFloat) waFloat.href = waLink;
+
+  // ── Onglets ──────────────────────────────────────────────
+
+  // Description
+  const descContent = document.getElementById('tabDescContent');
+  descContent.innerHTML = `
+    <h4>À propos de ce produit</h4>
+    <p>${getProductDescription(p)}</p>
+    <h4>Points forts</h4>
+    <ul>
+      <li>Marque de confiance : <strong>${p.brand}</strong></li>
+      <li>Qualité certifiée, disponible chez Jolof Papeterie Dakar</li>
+      <li>Idéal pour un usage scolaire et professionnel</li>
+      <li>Livraison rapide à domicile ou retrait à Marché Colobane</li>
+      ${p.oldPrice ? `<li>En promotion : économisez <strong>${(p.oldPrice - p.price).toLocaleString()} FCFA</strong></li>` : ''}
+    </ul>
+    <h4>Comment commander ?</h4>
+    <p>Ajoutez ce produit à votre panier ou commandez directement sur WhatsApp en cliquant sur le bouton "Commander sur WhatsApp". Notre équipe vous confirme la disponibilité et les délais de livraison dans les plus brefs délais.</p>
+  `;
+
+  // Caractéristiques
+  const specsRows = getProductSpecs(p).map(s =>
+    `<tr><td>${s.label}</td><td>${s.value}</td></tr>`
+  ).join('');
+  document.getElementById('specsTable').innerHTML = `<tbody>${specsRows}</tbody>`;
+
+  // Avis
+  const reviewBadge = document.getElementById('reviewCountBadge');
+  if (reviewBadge) reviewBadge.textContent = p.numReviews;
+
+  const reviewsList = buildReviews(p);
+  const reviewsHtml = `
+    <div class="reviews-summary">
+      <div class="reviews-summary__score">
+        <div class="big">${p.rating}.0</div>
+        <div class="stars">${stars(p.rating)}</div>
+        <div class="nb">Sur ${p.numReviews} avis</div>
+      </div>
+      <div class="review-bars">
+        ${[5,4,3,2,1].map(n => {
+          const pct = n === p.rating ? 75 : n === p.rating - 1 ? 18 : 4;
+          return `
+            <div class="review-bar-row">
+              <span>${n} <i class="fas fa-star" style="color:#f59e0b;font-size:.7rem"></i></span>
+              <div class="review-bar-track"><div class="review-bar-fill" style="width:${pct}%"></div></div>
+              <span style="width:28px;text-align:right">${pct}%</span>
+            </div>`;
+        }).join('')}
+      </div>
+    </div>
+    ${reviewsList.map(r => `
+      <div class="review-card">
+        <div class="review-card__header">
+          <div class="review-card__author">
+            <div class="review-avatar">${r.initials}</div>
+            <div>
+              <div style="font-weight:600;font-size:.9rem;color:var(--gray-800)">${r.name}</div>
+              <div style="font-size:.78rem;color:var(--gray-500)">${r.role}</div>
+            </div>
+          </div>
+          <div>
+            <div class="review-card__stars">${stars(r.stars)}</div>
+            <div class="review-card__date">${r.date}</div>
+          </div>
+        </div>
+        <p class="review-card__text">${r.text}</p>
+      </div>
+    `).join('')}
+    <div style="text-align:center;margin-top:20px">
+      <a href="https://wa.me/221772952093?text=${encodeURIComponent(`Bonjour, je souhaite laisser un avis sur le produit : ${p.name}`)}" target="_blank" class="btn btn-outline" style="font-size:.88rem">
+        <i class="fab fa-whatsapp"></i> Laisser un avis via WhatsApp
+      </a>
+    </div>
+  `;
+  document.getElementById('reviewsContent').innerHTML = reviewsHtml;
+
+  // Afficher les onglets et produits similaires
+  document.getElementById('productTabs').style.display = 'block';
+  renderRelated(p);
+}
+
+/* ── Page non trouvée ─────────────────────────────────── */
+function renderNotFound(id) {
+  document.getElementById('productContent').innerHTML = `
+    <div class="product-not-found">
+      <i class="fas fa-search"></i>
+      <h2>Produit introuvable</h2>
+      <p>Le produit demandé (ID : ${id || '?'}) n'existe pas ou a été supprimé du catalogue.</p>
+      <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+        <a href="shop.html" class="btn btn-primary"><i class="fas fa-store"></i> Voir le catalogue</a>
+        <a href="https://wa.me/221772952093?text=Bonjour%2C%20je%20recherche%20un%20produit%20sp%C3%A9cifique." target="_blank" class="btn btn-whatsapp"><i class="fab fa-whatsapp"></i> Nous contacter</a>
+      </div>
+    </div>
+  `;
+}
+
+/* ── Mapper réponse API → format renderProduct ────────── */
+function apiToProduct(p) {
+  const brandName = p.brand && typeof p.brand === 'object' ? p.brand.name : (p.brand || 'Jolof Papeterie');
+  const brandId   = p.brand && typeof p.brand === 'object' ? p.brand._id  : (p.brand || '');
+  const catSlug   = p.category && typeof p.category === 'object' ? p.category.slug : (p.category || 'autres');
+  const mainImg   = p.mainImage || (p.images && p.images[0]) || '../assets/images/placeholder.svg';
+  return {
+    id:         p._id,
+    name:       p.name || 'Produit',
+    brand:      brandName,
+    brandId:    brandId,
+    price:      p.price || 0,
+    oldPrice:   p.comparePrice && p.comparePrice > p.price ? p.comparePrice : null,
+    image:      mainImg,
+    images:     [mainImg, ...(p.images || [])].filter((v, i, a) => v && a.indexOf(v) === i),
+    stock:      p.stock != null ? p.stock : 10,
+    rating:     p.rating || 4.5,
+    numReviews: p.numReviews || 0,
+    tags:       p.tags || [],
+    cat:        catSlug,
+    description: p.description || '',
+    sku:        p.sku || '',
+    isOnSale:   p.isOnSale || false,
+  };
+}
+
+/* ── Init ─────────────────────────────────────────────── */
+document.addEventListener('DOMContentLoaded', async function () {
+  const params  = new URLSearchParams(window.location.search);
+  const idParam = params.get('id');
+
+  if (!idParam) {
+    const demo = (typeof PRODUCTS_DATA !== 'undefined') ? PRODUCTS_DATA[0] : null;
+    if (demo) renderProduct(demo);
+    else renderNotFound(null);
+    return;
+  }
+
+  // MongoDB ObjectId = 24 caractères hexadécimaux
+  const isMongoId = /^[0-9a-fA-F]{24}$/.test(idParam);
+
+  if (isMongoId) {
+    // Charger depuis l'API
+    try {
+      const res  = await fetch(`https://www.jolofpapeterie.com/api/products/id/${idParam}`);
+      const data = await res.json();
+      if (data.success && data.data) {
+        renderProduct(apiToProduct(data.data));
+      } else {
+        renderNotFound(idParam);
+      }
+    } catch (e) {
+      renderNotFound(idParam);
+    }
+    return;
+  }
+
+  // ID numérique → données statiques (anciens produits)
+  const id      = parseInt(idParam, 10);
+  const product = (typeof PRODUCTS_DATA !== 'undefined')
+    ? PRODUCTS_DATA.find(p => p.id === id)
+    : null;
+
+  if (product) renderProduct(product);
+  else renderNotFound(id);
+});
+</script>
+
+<!-- ===================== LIGHTBOX ===================== -->
+<div id="jp-lightbox" onclick="closeLightbox(event)">
+  <span id="jp-lightbox-close" onclick="closeLightbox()"><i class="fas fa-times"></i></span>
+  <span id="jp-lightbox-prev" onclick="event.stopPropagation();lbNav(-1)"><i class="fas fa-chevron-left"></i></span>
+  <img id="jp-lightbox-img" src="" alt="Image agrandie">
+  <span id="jp-lightbox-next" onclick="event.stopPropagation();lbNav(1)"><i class="fas fa-chevron-right"></i></span>
+</div>
+
+<script>
+/* ── Lightbox ── */
+let _lbImages = [];
+let _lbIdx = 0;
+
+function openLightbox(src) {
+  // Construire la liste depuis les thumbs
+  const thumbs = document.querySelectorAll('.gallery-thumb img');
+  _lbImages = thumbs.length ? Array.from(thumbs).map(t => t.src) : [src];
+  _lbIdx = _lbImages.indexOf(src);
+  if (_lbIdx < 0) _lbIdx = 0;
+  document.getElementById('jp-lightbox-img').src = _lbImages[_lbIdx];
+  document.getElementById('jp-lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLightbox(e) {
+  if (e && e.target !== document.getElementById('jp-lightbox') && e.target !== document.getElementById('jp-lightbox-close') && !e.target.closest('#jp-lightbox-close')) return;
+  document.getElementById('jp-lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function lbNav(dir) {
+  _lbIdx = (_lbIdx + dir + _lbImages.length) % _lbImages.length;
+  document.getElementById('jp-lightbox-img').src = _lbImages[_lbIdx];
+}
+
+// Keyboard nav
+document.addEventListener('keydown', e => {
+  const lb = document.getElementById('jp-lightbox');
+  if (!lb || !lb.classList.contains('open')) return;
+  if (e.key === 'Escape') { lb.classList.remove('open'); document.body.style.overflow = ''; }
+  if (e.key === 'ArrowLeft')  lbNav(-1);
+  if (e.key === 'ArrowRight') lbNav(1);
+});
+
+/* ── Swipe tactile galerie principale ── */
+(function() {
+  const main = document.getElementById('productContent');
+  if (!main) return;
+  let startX = 0;
+  document.addEventListener('touchstart', e => {
+    const img = e.target.closest('.product-gallery__main');
+    if (img) startX = e.touches[0].clientX;
+  }, { passive: true });
+  document.addEventListener('touchend', e => {
+    const img = e.target.closest('.product-gallery__main');
+    if (!img) return;
+    const diff = startX - e.changedTouches[0].clientX;
+    if (Math.abs(diff) < 40) return; // trop petit
+    const thumbs = document.querySelectorAll('.gallery-thumb');
+    const active = document.querySelector('.gallery-thumb.active');
+    if (!thumbs.length || !active) return;
+    const idx = Array.from(thumbs).indexOf(active);
+    const next = diff > 0
+      ? thumbs[Math.min(idx + 1, thumbs.length - 1)]
+      : thumbs[Math.max(idx - 1, 0)];
+    if (next && next !== active) next.click();
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
+

@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /pages/login.html
+Disallow: /pages/cart.html
+Disallow: /pages/checkout.html
+Disallow: /api/
+
+# Crawl rate suggestion
+Crawl-delay: 2
+
+Sitemap: https://www.jolofpapeterie.com/sitemap.xml

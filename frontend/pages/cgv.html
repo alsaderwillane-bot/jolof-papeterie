@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conditions Générales de Vente | Jolof Papeterie Dakar</title>
+  <meta name="description" content="Conditions générales de vente de Jolof Papeterie – commandes, paiement, livraison et retours.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../assets/css/main.css?v=20260623">
+  <link rel="stylesheet" href="../assets/css/premium.css">
+  <style>
+    .page-hero { background: linear-gradient(135deg, var(--blue-dark) 0%, #0d1e4f 100%); padding: 80px 0 60px; }
+    .page-hero h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 800; color: var(--white); margin-bottom: 12px; }
+    .page-hero p { font-size: 1rem; color: rgba(255,255,255,.75); }
+    .breadcrumb { display:flex; align-items:center; gap:8px; font-size:.85rem; color:rgba(255,255,255,.6); margin-bottom:20px; }
+    .breadcrumb a { color:rgba(255,255,255,.6); text-decoration:none; }
+    .breadcrumb a:hover { color:var(--orange); }
+    .breadcrumb .sep { color:rgba(255,255,255,.3); }
+    .breadcrumb .current { color:var(--orange); }
+    .legal-card { background:var(--white); border-radius:var(--radius-md); box-shadow:var(--shadow-sm); padding:40px; margin-bottom:24px; }
+    .legal-card h2 { font-size:1.2rem; font-weight:700; color:var(--blue-dark); margin-bottom:16px; padding-bottom:12px; border-bottom:2px solid var(--gray-100); display:flex; align-items:center; gap:10px; }
+    .legal-card h2 i { color:var(--orange); }
+    .legal-card p, .legal-card li { font-size:.95rem; color:var(--gray-600); line-height:1.8; margin-bottom:10px; }
+    .legal-card ul { padding-left:20px; }
+    .legal-card strong { color:var(--gray-800); }
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="container">
+    <div class="topbar__left">
+      <span><i class="fas fa-map-marker-alt"></i> Marché Colobane, Dakar</span>
+      <span><i class="fas fa-clock"></i> Lun–Sam : 08h00 – 19h00</span>
+    </div>
+    <div class="topbar__right">
+      <a href="tel:+221772952093"><i class="fas fa-phone"></i> +221 77 295 20 93</a>
+      <a href="./contact.html"><i class="fas fa-envelope"></i> Contact</a>
+    </div>
+  </div>
+</div>
+
+<header class="header" id="mainHeader">
+  <div class="container">
+    <a href="../index.html" class="logo">
+      <img src="../assets/images/logo-jp.jpeg" alt="Jolof Papeterie Logo">
+      <div class="logo-text"><div class="name">Jolof Papeterie</div><div class="sub">Qualité & Proximité</div></div>
+    </a>
+    <div class="header__search">
+      <input type="text" placeholder="Rechercher un produit, une marque..." id="searchInput" onkeyup="if(event.key==='Enter') handleSearch()">
+      <button onclick="handleSearch()"><i class="fas fa-search"></i></button>
+    </div>
+    <div class="header__actions">
+      <a href="./shop.html" class="header__action"><i class="fas fa-store"></i><span>Boutique</span></a>
+      <a href="./cart.html" class="header__action cart-btn"><i class="fas fa-shopping-cart"></i><span>Panier</span><span class="cart-badge" id="cartBadge">0</span></a>
+      <a href="./checkout.html" class="btn btn-primary"><i class="fab fa-whatsapp"></i> Commander</a>
+    </div>
+    <button class="mobile-menu-btn" id="mobileMenuBtn"><i class="fas fa-bars"></i></button>
+  </div>
+  <nav class="nav-menu">
+    <div class="container">
+      <div class="nav-menu__item"><a href="../index.html" class="nav-menu__link"><i class="fas fa-home"></i> Accueil</a></div>
+      <div class="nav-menu__item">
+        <a href="./shop.html" class="nav-menu__link">Boutique <i class="fas fa-chevron-down"></i></a>
+        <div class="dropdown">
+          <a href="./shop.html?cat=ecriture">Écriture & Stylos</a>
+          <a href="./shop.html?cat=cahiers">Cahiers & Papier</a>
+          <a href="./shop.html?cat=organisation">Organisation & Bureau</a>
+          <a href="./shop.html?cat=informatique">Bureautique Informatique</a>
+          <a href="./shop.html?cat=tampons">Tampons & Notes</a>
+          <a href="./shop.html?cat=sacs">Sacs & Cartables</a>
+          <a href="./shop.html">Voir tout le catalogue</a>
+        </div>
+      </div>
+      <div class="nav-menu__item"><a href="./categories.html" class="nav-menu__link">Catégories</a></div>
+      <div class="nav-menu__item"><a href="./brands.html" class="nav-menu__link">Nos Marques</a></div>
+      <div class="nav-menu__item"><a href="./about.html" class="nav-menu__link">À Propos</a></div>
+      <div class="nav-menu__item"><a href="./blog.html" class="nav-menu__link">Conseils</a></div>
+      <div class="nav-menu__item"><a href="./contact.html" class="nav-menu__link">Contact</a></div>
+      <div class="nav-menu__item"><a href="./partners.html" class="nav-menu__link">Partenaires</a></div>
+      <div class="nav-menu__item nav-menu__promo" style="margin-left:auto"><a href="./shop.html?sale=true" class="nav-menu__link"><i class="fas fa-tag"></i> Promotions</a></div>
+    </div>
+  </nav>
+</header>
+
+<div class="mobile-menu-overlay" id="mobileOverlay"></div>
+<div class="mobile-menu" id="mobileMenu">
+  <div class="mobile-menu__header">
+    <img src="../assets/images/logo-jp.jpeg" alt="Jolof Papeterie">
+    <button class="mobile-close" id="mobileClose"><i class="fas fa-times"></i></button>
+  </div>
+  <nav class="mobile-menu__nav">
+    <a href="../index.html"><i class="fas fa-home"></i> Accueil</a>
+    <a href="./shop.html"><i class="fas fa-store"></i> Boutique</a>
+    <a href="./about.html"><i class="fas fa-info-circle"></i> À Propos</a>
+    <a href="./contact.html"><i class="fas fa-envelope"></i> Contact</a>
+    <a href="tel:+221772952093"><i class="fas fa-phone"></i> +221 77 295 20 93</a>
+  </nav>
+</div>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Accueil</a>
+      <span class="sep">›</span>
+      <span class="current">Conditions Générales de Vente</span>
+    </div>
+    <h1><i class="fas fa-file-contract" style="color:var(--orange);margin-right:12px"></i>Conditions Générales de Vente</h1>
+    <p>Les règles qui encadrent vos achats sur jolofpapeterie.com</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container" style="max-width:860px">
+
+    <div class="legal-card">
+      <h2><i class="fas fa-store"></i> Article 1 – Vendeur</h2>
+      <p><strong>Jolof Papeterie</strong>, commerce de fournitures scolaires et matériel de bureau, situé au Marché Colobane, Dakar, Sénégal.</p>
+      <p>Contact : <a href="tel:+221772952093">+221 77 295 20 93</a> — <a href="mailto:elhadji.gueye@jolofpapeterie.com">elhadji.gueye@jolofpapeterie.com</a></p>
+    </div>
+
+    <div class="legal-card">
+      <h2><i class="fas fa-shopping-cart"></i> Article 2 – Commandes</h2>
+      <p>Toute commande passée sur notre site ou via WhatsApp vaut acceptation des présentes CGV.</p>
+      <ul>
+        <li>Les commandes sont traitées du <strong>lundi au samedi de 08h00 à 19h00</strong></li>
+        <li>Jolof Papeterie se réserve le droit de refuser ou d'annuler toute commande en cas de stock insuffisant ou d'informations erronées</li>
+        <li>Un email ou message WhatsApp de confirmation vous sera envoyé après validation de votre commande</li>
+      </ul>
+    </div>
+
+    <div class="legal-card">
+      <h2><i class="fas fa-tags"></i> Article 3 – Prix</h2>
+      <p>Les prix affichés sont en <strong>Francs CFA (XOF)</strong>, toutes taxes comprises.</p>
+      <p>Jolof Papeterie se réserve le droit de modifier ses prix à tout moment. Les produits sont facturés au prix en vigueur au moment de la validation de la commande.</p>
+      <p>Les frais de livraison, s'ils s'appliquent, sont indiqués lors de la validation de la commande.</p>
+    </div>
+
+    <div class="legal-card">
+      <h2><i class="fas fa-credit-card"></i> Article 4 – Paiement</h2>
+      <p>Les modes de paiement acceptés sont :</p>
+      <ul>
+        <li><strong>Paiement à la livraison / retrait en boutique</strong> – en espèces</li>
+        <li><strong>Orange Money</strong> – paiement mobile sécurisé</li>
+        <li><strong>Wave</strong> – paiement mobile rapide</li>
+        <li><strong>Carte bancaire</strong> – Visa / Mastercard via PayTech</li>
+      </ul>
+      <p>Le paiement en ligne est sécurisé par <strong>PayTech Sénégal</strong>, plateforme de paiement certifiée.</p>
+    </div>
+
+    <div class="legal-card">
+      <h2><i class="fas fa-truck"></i> Article 5 – Livraison</h2>
+      <ul>
+        <li><strong>Zone de livraison :</strong> Dakar et environs</li>
+        <li><strong>Délai de livraison :</strong> 24 à 48 heures après confirmation de commande</li>
+        <li><strong>Retrait en boutique :</strong> disponible au Marché Colobane, Dakar</li>
+        <li>En cas d'absence lors de la livraison, un nouveau créneau sera convenu par téléphone ou WhatsApp</li>
+      </ul>
+      <p>Jolof Papeterie ne peut être tenu responsable des retards de livraison dus à des événements indépendants de sa volonté (grèves, intempéries, etc.).</p>
+    </div>
+
+    <div class="legal-card">
+      <h2><i class="fas fa-undo"></i> Article 6 – Retours et remboursements</h2>
+      <p>Vous disposez d'un délai de <strong>48 heures</strong> à compter de la réception pour signaler tout produit défectueux ou erreur de commande.</p>
+      <ul>
+        <li>Contactez-nous via WhatsApp au <a href="https://wa.me/221772952093">+221 77 295 20 93</a> avec photos à l'appui</li>
+        <li>Les produits retournés doivent être dans leur état d'origine, non utilisés et dans leur emballage d'origine</li>
+        <li>Le remboursement ou l'échange sera effectué dans les meilleurs délais après vérification</li>
+      </ul>
+      <p>Aucun retour n'est accepté pour les produits personnalisés (tampons, impressions sur mesure).</p>
+    </div>
+
+    <div class="legal-card">
+      <h2><i class="fas fa-exclamation-circle"></i> Article 7 – Responsabilité</h2>
+      <p>Jolof Papeterie ne saurait être tenu responsable des dommages résultant d'une mauvaise utilisation des produits achetés. Les caractéristiques des produits sont données à titre indicatif et peuvent varier selon les lots de fabrication.</p>
+    </div>
+
+    <div class="legal-card">
+      <h2><i class="fas fa-gavel"></i> Article 8 – Droit applicable et litiges</h2>
+      <p>Les présentes CGV sont soumises au droit sénégalais. En cas de litige, les parties s'efforceront de trouver une solution amiable avant tout recours judiciaire.</p>
+      <p>À défaut d'accord amiable, les tribunaux compétents de Dakar seront saisis.</p>
+      <p><strong>Dernière mise à jour :</strong> Mai 2024</p>
+    </div>
+
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <div class="logo">
+          <img src="../assets/images/logo-jp.jpeg" alt="Jolof Papeterie">
+          <div class="logo-text"><div class="name">Jolof Papeterie</div><div class="sub">Qualité & Proximité</div></div>
+        </div>
+        <p>Votre spécialiste en fournitures scolaires, matériel de bureau et consommables informatiques à Dakar.</p>
+        <div class="footer__social">
+          <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+          <a href="https://wa.me/221772952093" target="_blank" class="social-btn"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="footer__col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="../index.html"><i class="fas fa-chevron-right"></i> Accueil</a></li>
+          <li><a href="./shop.html"><i class="fas fa-chevron-right"></i> Boutique</a></li>
+          <li><a href="./about.html"><i class="fas fa-chevron-right"></i> À Propos</a></li>
+          <li><a href="./contact.html"><i class="fas fa-chevron-right"></i> Contact</a></li>
+          <li><a href="./faq.html"><i class="fas fa-chevron-right"></i> FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Légal</h4>
+        <ul>
+          <li><a href="./mentions-legales.html"><i class="fas fa-chevron-right"></i> Mentions légales</a></li>
+          <li><a href="./politique-confidentialite.html"><i class="fas fa-chevron-right"></i> Confidentialité</a></li>
+          <li><a href="./cgv.html"><i class="fas fa-chevron-right"></i> CGV</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Contactez-nous</h4>
+        <div class="footer__contact-item"><i class="fas fa-map-marker-alt"></i><p>Marché Colobane, Dakar, Sénégal</p></div>
+        <div class="footer__contact-item"><i class="fas fa-phone"></i><p><a href="tel:+221772952093">+221 77 295 20 93</a></p></div>
+        <div class="footer__contact-item"><i class="fas fa-clock"></i><p>Lun–Sam : 08h00 – 19h00</p></div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>&copy; 2024 Jolof Papeterie. Tous droits réservés.</p>
+      <div style="display:flex;gap:20px;flex-wrap:wrap">
+        <a href="./mentions-legales.html">Mentions légales</a>
+        <a href="./politique-confidentialite.html">Confidentialité</a>
+        <a href="./cgv.html">CGV</a>
+      </div>
+      <p>Conçu avec <i class="fas fa-heart" style="color:var(--orange)"></i> à Dakar, Sénégal</p>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/221772952093?text=Bonjour%20Jolof%20Papeterie" target="_blank" class="whatsapp-float"><i class="fab fa-whatsapp"></i></a>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav" id="bottomNav">
+  <a href="../index.html" class="bottom-nav__item" data-page="home"><i class="fas fa-home"></i><span>Accueil</span></a>
+  <a href="./shop.html" class="bottom-nav__item" data-page="shop"><i class="fas fa-store"></i><span>Boutique</span></a>
+  <a href="./cart.html" class="bottom-nav__item" data-page="cart"><i class="fas fa-shopping-cart"></i><span>Panier</span><span class="bottom-nav__badge" id="bnCartBadge"></span></a>
+  <button class="bottom-nav__item" onclick="document.getElementById('searchInput')?.focus();window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-search"></i><span>Chercher</span></button>
+  <button class="bottom-nav__item" onclick="openMobileMenu()"><i class="fas fa-bars"></i><span>Menu</span></button>
+</nav>
+<script src="../assets/js/main.js?v=20260623"></script>
+</body>
+</html>
+

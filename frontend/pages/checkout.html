@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Valider ma commande – Jolof Papeterie</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../assets/css/main.css?v=20260623">
+  <link rel="stylesheet" href="../assets/css/premium.css">
+  <style>
+    .checkout-page { padding: 50px 0; min-height: 60vh; background: var(--gray-100); }
+    .checkout-grid { display: grid; grid-template-columns: 1fr 400px; gap: 30px; align-items: start; }
+    .checkout-block { background: var(--white); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); padding: 28px; margin-bottom: 20px; }
+    .checkout-block h3 { color: var(--blue-dark); margin-bottom: 20px; padding-bottom: 12px; border-bottom: 2px solid var(--gray-100); display: flex; align-items: center; gap: 10px; }
+    .checkout-block h3 .step { width: 30px; height: 30px; background: var(--orange); color: var(--white); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: .85rem; font-weight: 700; flex-shrink: 0; }
+    .payment-option { border: 2px solid var(--gray-200); border-radius: var(--radius-md); padding: 16px 20px; margin-bottom: 12px; cursor: pointer; transition: var(--transition); display: flex; align-items: center; gap: 14px; }
+    .payment-option:hover, .payment-option.selected { border-color: var(--orange); background: rgba(244,121,32,.04); }
+    .payment-option input[type=radio] { accent-color: var(--orange); width: 18px; height: 18px; flex-shrink: 0; }
+    .payment-option .label { font-weight: 600; font-size: .92rem; }
+    .payment-option .desc { font-size: .8rem; color: var(--gray-500); }
+    .payment-option .icon { font-size: 1.5rem; }
+    .delivery-option { border: 2px solid var(--gray-200); border-radius: var(--radius-md); padding: 14px 18px; margin-bottom: 12px; cursor: pointer; transition: var(--transition); display: flex; align-items: center; gap: 14px; }
+    .delivery-option:hover, .delivery-option.selected { border-color: var(--orange); background: rgba(244,121,32,.04); }
+    .delivery-option input[type=radio] { accent-color: var(--orange); width: 18px; height: 18px; }
+    .order-summary { background: var(--white); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); padding: 28px; position: sticky; top: 80px; }
+    .order-item { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--gray-100); align-items: center; }
+    .order-item img { width: 55px; height: 55px; object-fit: contain; border-radius: 6px; background: var(--gray-100); padding: 4px; flex-shrink: 0; }
+    .order-item .name { font-size: .87rem; font-weight: 600; line-height: 1.3; }
+    .order-item .qty { font-size: .78rem; color: var(--gray-500); }
+    .order-item .price { font-weight: 700; color: var(--blue-dark); margin-left: auto; white-space: nowrap; }
+    .summary-line { display: flex; justify-content: space-between; font-size: .9rem; margin-bottom: 10px; }
+    .summary-line.total { font-weight: 700; font-size: 1.1rem; color: var(--blue-dark); border-top: 2px solid var(--gray-200); padding-top: 12px; margin-top: 8px; }
+    .success-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 9999; display: none; align-items: center; justify-content: center; }
+    .success-overlay.show { display: flex; }
+    .success-card { background: var(--white); border-radius: var(--radius-lg); padding: 50px 40px; text-align: center; max-width: 480px; width: 90%; box-shadow: var(--shadow-lg); }
+    .success-icon { width: 80px; height: 80px; background: rgba(40,167,69,.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 2rem; color: var(--success); }
+    @media (max-width: 768px) { .checkout-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="container">
+    <div class="flex-between">
+      <span><i class="fas fa-map-marker-alt"></i> Marché Colobane, Dakar</span>
+      <a href="tel:+221772952093"><i class="fas fa-phone"></i> +221 77 295 20 93</a>
+    </div>
+  </div>
+</div>
+
+<header class="header">
+  <div class="navbar">
+    <div class="container">
+      <a href="../index.html" class="navbar__logo">
+        <img src="../assets/images/logo-jp.jpeg" alt="Jolof Papeterie">
+        <div class="navbar__logo-text">
+          <span class="brand">Jolof Papeterie</span>
+          <span class="slogan">Qualité & Proximité</span>
+        </div>
+      </a>
+      <div style="margin-left:auto;display:flex;align-items:center;gap:16px">
+        <div style="display:flex;align-items:center;gap:8px;color:var(--green);font-size:.85rem"><i class="fas fa-lock" style="color:var(--success)"></i> Commande sécurisée</div>
+        <a href="cart.html" class="btn btn-outline btn-sm"><i class="fas fa-arrow-left"></i> Retour au panier</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="breadcrumb">
+  <div class="container">
+    <ul class="breadcrumb__list">
+      <li><a href="../index.html">Accueil</a></li>
+      <li><a href="cart.html">Panier</a></li>
+      <li>Validation de commande</li>
+    </ul>
+  </div>
+</div>
+
+<main class="checkout-page">
+  <div class="container">
+    <div id="emptyCartMsg" style="display:none;text-align:center;padding:80px 20px">
+      <i class="fas fa-shopping-cart" style="font-size:4rem;color:var(--gray-300);display:block;margin-bottom:20px"></i>
+      <h2 style="color:var(--gray-600)">Votre panier est vide</h2>
+      <a href="shop.html" class="btn btn-primary" style="margin-top:20px">Aller à la boutique</a>
+    </div>
+
+    <form id="checkoutForm" onsubmit="handleCheckout(event)">
+      <div class="checkout-grid">
+        <div>
+          <!-- Infos client -->
+          <div class="checkout-block">
+            <h3><span class="step">1</span> Vos coordonnées</h3>
+            <div class="grid-2">
+              <div class="form-group">
+                <label class="form-label">Nom complet *</label>
+                <input type="text" class="form-control" id="custName" required placeholder="Prénom et nom">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Téléphone *</label>
+                <input type="tel" class="form-control" id="custPhone" required placeholder="+221 7X XXX XX XX">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email (optionnel)</label>
+              <input type="email" class="form-control" id="custEmail" placeholder="votre@email.com">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Adresse de livraison</label>
+              <textarea class="form-control" id="custAddress" rows="2" placeholder="Quartier, rue, numéro…"></textarea>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Notes / Instructions</label>
+              <textarea class="form-control" id="custNotes" rows="2" placeholder="Instructions de livraison, demandes particulières…"></textarea>
+            </div>
+          </div>
+
+          <!-- Mode de livraison -->
+          <div class="checkout-block">
+            <h3><span class="step">2</span> Mode de livraison</h3>
+            <div class="delivery-option selected" onclick="selectDelivery('pickup', this)">
+              <input type="radio" name="delivery" value="pickup" checked>
+              <i class="fas fa-store icon" style="color:var(--blue-dark)"></i>
+              <div>
+                <div class="label">Retrait en boutique</div>
+                <div class="desc">Marché Colobane, Dakar – Gratuit – Disponible dès confirmation</div>
+              </div>
+              <strong style="margin-left:auto;color:var(--success)">Gratuit</strong>
+            </div>
+            <div class="delivery-option" onclick="selectDelivery('delivery', this)">
+              <input type="radio" name="delivery" value="delivery">
+              <i class="fas fa-shipping-fast icon" style="color:var(--orange)"></i>
+              <div>
+                <div class="label">Livraison à domicile – Dakar</div>
+                <div class="desc">Livraison sous 24-48h dans Dakar et environs</div>
+              </div>
+              <strong style="margin-left:auto;color:var(--orange)">2 000 FCFA</strong>
+            </div>
+          </div>
+
+          <!-- Paiement -->
+          <div class="checkout-block">
+            <h3><span class="step">3</span> Mode de paiement</h3>
+
+            <div class="payment-option selected" onclick="selectPayment('cash', this)">
+              <input type="radio" name="payment" value="cash" checked>
+              <i class="fas fa-money-bill-wave icon" style="color:var(--success)"></i>
+              <div>
+                <div class="label">Paiement à la livraison / retrait</div>
+                <div class="desc">Payez en espèces lors du retrait ou de la livraison</div>
+              </div>
+              <span style="margin-left:auto;background:rgba(40,167,69,.1);color:var(--success);font-size:.75rem;font-weight:700;padding:3px 10px;border-radius:50px">Gratuit</span>
+            </div>
+
+            <div class="payment-option" onclick="selectPayment('orange_money', this)">
+              <input type="radio" name="payment" value="orange_money">
+              <img src="https://upload.wikimedia.org/wikipedia/fr/thumb/d/d6/Orange_Money_logo.svg/200px-Orange_Money_logo.svg.png" alt="Orange Money" style="height:28px;object-fit:contain;flex-shrink:0" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+              <i class="fas fa-mobile-alt" style="color:#ff6600;font-size:1.5rem;display:none"></i>
+              <div>
+                <div class="label">Orange Money</div>
+                <div class="desc">Paiement mobile sécurisé – Confirmation instantanée</div>
+              </div>
+            </div>
+
+            <div class="payment-option" onclick="selectPayment('wave', this)">
+              <input type="radio" name="payment" value="wave">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Wave_logo.svg/200px-Wave_logo.svg.png" alt="Wave" style="height:28px;object-fit:contain;flex-shrink:0" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+              <i class="fas fa-wave-square" style="color:#1ba0e1;font-size:1.5rem;display:none"></i>
+              <div>
+                <div class="label">Wave</div>
+                <div class="desc">Paiement Wave rapide et sécurisé</div>
+              </div>
+            </div>
+
+            <div class="payment-option" onclick="selectPayment('card', this)">
+              <input type="radio" name="payment" value="card">
+              <i class="fas fa-credit-card icon" style="color:#1a2f7a"></i>
+              <div>
+                <div class="label">Carte bancaire</div>
+                <div class="desc">Visa / Mastercard – Paiement sécurisé SSL</div>
+              </div>
+            </div>
+
+            <!-- Info CinetPay -->
+            <div id="cinetpayInfo" style="display:none;margin-top:12px;background:rgba(26,47,122,.05);border-radius:var(--radius-sm);padding:12px 16px;font-size:.82rem;color:var(--gray-600)">
+              <i class="fas fa-info-circle" style="color:var(--blue-dark)"></i>
+              Une fenêtre de paiement sécurisée s'ouvrira après confirmation de votre commande.
+            </div>
+          </div>
+        </div>
+
+        <!-- Récap commande -->
+        <div class="order-summary">
+          <h3 style="color:var(--blue-dark);margin-bottom:20px;padding-bottom:12px;border-bottom:2px solid var(--gray-100)">
+            <i class="fas fa-receipt" style="color:var(--orange)"></i> Votre commande
+          </h3>
+          <div id="orderItemsList"></div>
+          <div style="margin-top:16px">
+            <div class="summary-line"><span>Sous-total</span><span id="checkoutSubtotal">–</span></div>
+            <div class="summary-line"><span>Livraison</span><span id="checkoutShipping">Gratuit</span></div>
+            <div class="summary-line total"><span>Total</span><span id="checkoutTotal">–</span></div>
+          </div>
+          <div id="checkoutError" class="alert alert-danger" style="display:none;margin-top:16px"></div>
+          <button type="submit" class="btn btn-primary btn-block btn-lg" style="margin-top:20px" id="submitBtn">
+            <i class="fas fa-check-circle"></i> Confirmer la commande
+          </button>
+          <a href="https://wa.me/221772952093" target="_blank" class="btn btn-whatsapp btn-block" style="margin-top:10px" id="waCheckoutBtn">
+            <i class="fab fa-whatsapp"></i> Commande rapide WhatsApp
+          </a>
+          <p style="font-size:.78rem;color:var(--gray-500);text-align:center;margin-top:14px">
+            <i class="fas fa-lock"></i> Vos données sont sécurisées et ne seront jamais partagées.
+          </p>
+        </div>
+      </div>
+    </form>
+  </div>
+</main>
+
+<!-- Succès -->
+<div class="success-overlay" id="successOverlay">
+  <div class="success-card">
+    <div class="success-icon"><i class="fas fa-check"></i></div>
+    <h2 style="color:var(--blue-dark);margin-bottom:12px">Commande confirmée !</h2>
+    <p id="successMsg" style="color:var(--gray-600);margin-bottom:24px">Merci pour votre commande. Nous vous contacterons très prochainement pour confirmer les détails.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <a href="../index.html" class="btn btn-secondary">Retour à l'accueil</a>
+      <a href="https://wa.me/221772952093" target="_blank" class="btn btn-whatsapp"><i class="fab fa-whatsapp"></i> Contacter sur WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<a href="https://wa.me/221772952093" target="_blank" class="whatsapp-float"><i class="fab fa-whatsapp"></i></a>
+
+<!-- BOTTOM NAV -->
+
+<!-- ===================== MOBILE MENU ===================== -->
+<div class="mobile-menu-overlay" id="mobileOverlay"></div>
+<div class="mobile-menu" id="mobileMenu">
+  <div class="mobile-menu__header">
+    <img src="../assets/images/logo-jp.jpeg" alt="Jolof Papeterie">
+    <button class="mobile-close" id="mobileClose"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="mobile-menu__search">
+    <input type="text" placeholder="Rechercher…" onkeyup="if(event.key===\'Enter\') handleSearch()">
+  </div>
+  <nav class="mobile-menu__nav">
+    <a href="../index.html"><i class="fas fa-home"></i> Accueil</a>
+    <a href="shop.html"><i class="fas fa-store"></i> Boutique</a>
+    <a href="categories.html"><i class="fas fa-th-large"></i> Catégories</a>
+    <a href="brands.html"><i class="fas fa-award"></i> Nos Marques</a>
+    <a href="about.html"><i class="fas fa-info-circle"></i> À Propos</a>
+    <a href="blog.html"><i class="fas fa-blog"></i> Conseils</a>
+    <a href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
+    <a href="faq.html"><i class="fas fa-question-circle"></i> FAQ</a>
+    <a href="partners.html"><i class="fas fa-handshake"></i> Partenaires</a>
+    <a href="shop.html?sale=true" style="color:var(--orange)"><i class="fas fa-tag"></i> Promotions</a>
+  </nav>
+  <div class="mobile-menu__footer">
+    <a href="tel:+221772952093" class="btn btn-secondary btn-block" style="margin-bottom:10px"><i class="fas fa-phone"></i> +221 77 295 20 93</a>
+    <a href="https://wa.me/221772952093" target="_blank" class="btn btn-whatsapp btn-block"><i class="fab fa-whatsapp"></i> Commander sur WhatsApp</a>
+  </div>
+</div>
+
+<nav class="bottom-nav" id="bottomNav">
+  <a href="../index.html" class="bottom-nav__item" data-page="home"><i class="fas fa-home"></i><span>Accueil</span></a>
+  <a href="./shop.html" class="bottom-nav__item" data-page="shop"><i class="fas fa-store"></i><span>Boutique</span></a>
+  <a href="./cart.html" class="bottom-nav__item" data-page="cart"><i class="fas fa-shopping-cart"></i><span>Panier</span><span class="bottom-nav__badge" id="bnCartBadge"></span></a>
+  <button class="bottom-nav__item" onclick="document.getElementById('searchInput')?.focus();window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-search"></i><span>Chercher</span></button>
+  <button class="bottom-nav__item" onclick="openMobileMenu()"><i class="fas fa-bars"></i><span>Menu</span></button>
+</nav>
+<script src="../assets/js/main.js?v=20260623"></script>
+<script>
+// PayTech intégré côté serveur — pas de clés ici
+
+let deliveryMode = 'pickup';
+let paymentMode  = 'cash';
+
+function selectDelivery(mode, el) {
+  deliveryMode = mode;
+  document.querySelectorAll('.delivery-option').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  el.querySelector('input').checked = true;
+  updateCheckoutTotals();
+}
+
+function selectPayment(mode, el) {
+  paymentMode = mode;
+  document.querySelectorAll('.payment-option').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  el.querySelector('input').checked = true;
+  const info = document.getElementById('cinetpayInfo');
+  if (info) info.style.display = ['orange_money','wave','card'].includes(mode) ? 'block' : 'none';
+}
+
+function updateCheckoutTotals() {
+  const sub = getCartTotal();
+  const ship = deliveryMode === 'delivery' ? 2000 : 0;
+  const total = sub + ship;
+  document.getElementById('checkoutSubtotal').textContent = `${sub.toLocaleString()} FCFA`;
+  document.getElementById('checkoutShipping').textContent = ship === 0 ? 'Gratuit' : `${ship.toLocaleString()} FCFA`;
+  document.getElementById('checkoutTotal').textContent = `${total.toLocaleString()} FCFA`;
+  const msg = `Bonjour Jolof Papeterie 👋\n\nNouvelle commande :\n\n${cart.map(i => `• ${i.name} × ${i.qty} = ${(i.price*i.qty).toLocaleString()} FCFA`).join('\n')}\n\n*Total :* ${total.toLocaleString()} FCFA\n\nMerci !`;
+  const waBtn = document.getElementById('waCheckoutBtn');
+  if (waBtn) waBtn.href = `https://wa.me/221772952093?text=${encodeURIComponent(msg)}`;
+}
+
+function renderOrderItems() {
+  const list = document.getElementById('orderItemsList');
+  if (!list) return;
+  list.innerHTML = cart.map(i => `
+    <div class="order-item">
+      <img src="${i.image}" alt="${i.name}" onerror="this.src='../assets/images/placeholder.svg'">
+      <div style="flex:1">
+        <div class="name">${i.name}</div>
+        <div class="qty">Qté : ${i.qty}</div>
+      </div>
+      <div class="price">${(i.price * i.qty).toLocaleString()} FCFA</div>
+    </div>`).join('');
+}
+
+// ── Enregistrer la commande en BDD ──────────────────────────
+async function createOrder(name, phone, paymentStatus) {
+  const res = await fetch('https://www.jolofpapeterie.com/api/orders', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      customerName:    name,
+      customerPhone:   phone,
+      customerEmail:   document.getElementById('custEmail').value,
+      customerAddress: document.getElementById('custAddress').value,
+      notes:           document.getElementById('custNotes').value,
+      deliveryType:    deliveryMode,
+      paymentMethod:   paymentMode,
+      paymentStatus:   paymentStatus || 'pending',
+      items: cart.map(i => ({ product: i.id?.toString(), name: i.name, price: i.price, quantity: i.qty })),
+    }),
+  });
+  const data = await res.json();
+  return data.success ? data.orderNumber : null;
+}
+
+function showSuccess(name, phone, orderNum) {
+  clearCart();
+  const isPaid = ['orange_money','wave','card'].includes(paymentMode);
+  document.getElementById('successMsg').textContent = orderNum
+    ? isPaid
+      ? `Paiement confirmé ! Commande N° ${orderNum} enregistrée. Merci ${name} !`
+      : `Commande N° ${orderNum} enregistrée. Nous vous contacterons au ${phone} très prochainement.`
+    : `Merci ${name} ! Nous vous contacterons au ${phone} pour confirmer votre commande.`;
+  document.getElementById('successOverlay').classList.add('show');
+}
+
+// ── Paiement PayTech (Orange Money / Wave / Carte) ──────────
+async function lancerPaiementPayTech(name, phone, email, total, orderNum) {
+  const btn = document.getElementById('submitBtn');
+  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Redirection vers PayTech…';
+  try {
+    const res = await fetch('https://www.jolofpapeterie.com/api/payments/paytech-init', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ orderNumber: orderNum, amount: total, customerName: name, customerEmail: email }),
+    });
+    const data = await res.json();
+    if (data.success && data.redirectUrl) {
+      // Sauvegarder infos commande avant redirection
+      sessionStorage.setItem('jp_pending_order', JSON.stringify({ orderNum, name, phone }));
+      window.location.href = data.redirectUrl;
+    } else {
+      throw new Error(data.message || 'Erreur PayTech');
+    }
+  } catch (err) {
+    document.getElementById('checkoutError').textContent = `Erreur paiement : ${err.message}. Choisissez "Paiement à la livraison" ou contactez-nous sur WhatsApp.`;
+    document.getElementById('checkoutError').style.display = 'flex';
+    btn.disabled = false;
+    btn.innerHTML = '<i class="fas fa-check-circle"></i> Confirmer la commande';
+  }
+}
+
+// ── Soumission du formulaire ─────────────────────────────────
+async function handleCheckout(e) {
+  e.preventDefault();
+  const errEl = document.getElementById('checkoutError');
+  errEl.style.display = 'none';
+
+  if (cart.length === 0) { errEl.textContent = 'Votre panier est vide.'; errEl.style.display = 'flex'; return; }
+
+  const name  = document.getElementById('custName').value.trim();
+  const phone = document.getElementById('custPhone').value.trim();
+  if (!name || !phone) { errEl.textContent = 'Veuillez renseigner votre nom et téléphone.'; errEl.style.display = 'flex'; return; }
+
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Traitement…';
+
+  const sub   = getCartTotal();
+  const ship  = deliveryMode === 'delivery' ? 2000 : 0;
+  const total = sub + ship;
+  const email = document.getElementById('custEmail').value;
+
+  // Enregistrer la commande dans la BDD
+  let orderNum = null;
+  try { orderNum = await createOrder(name, phone, 'pending'); } catch (_) {}
+
+  // Paiement digital → PayTech
+  if (['orange_money', 'wave', 'card'].includes(paymentMode)) {
+    await lancerPaiementPayTech(name, phone, email, total, orderNum);
+    return;
+  }
+
+  // Paiement à la livraison (cash)
+  showSuccess(name, phone, orderNum);
+}
+
+// ── Gestion retour PayTech (succès / annulation) ─────────────
+function handlePayTechReturn() {
+  const params = new URLSearchParams(window.location.search);
+  const statut = params.get('paiement');
+  const ref    = params.get('ref');
+  if (!statut) return;
+
+  const pending = JSON.parse(sessionStorage.getItem('jp_pending_order') || '{}');
+  sessionStorage.removeItem('jp_pending_order');
+
+  if (statut === 'succes') {
+    clearCart();
+    document.getElementById('successMsg').textContent =
+      `Paiement confirmé ! Commande N° ${ref || pending.orderNum || ''} enregistrée. Merci ${pending.name || ''} !`;
+    document.getElementById('successOverlay').classList.add('show');
+  } else if (statut === 'annule') {
+    const errEl = document.getElementById('checkoutError');
+    errEl.textContent = 'Paiement annulé. Votre commande est sauvegardée — choisissez un autre mode de paiement ou contactez-nous.';
+    errEl.style.display = 'flex';
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  handlePayTechReturn(); // Gérer retour depuis PayTech (succès / annulation)
+  if (cart.length === 0 && !new URLSearchParams(window.location.search).get('paiement')) {
+    document.getElementById('emptyCartMsg').style.display = 'block';
+    document.getElementById('checkoutForm').style.display = 'none';
+  } else {
+    renderOrderItems();
+    updateCheckoutTotals();
+  }
+});
+
+window.selectDelivery = selectDelivery;
+window.selectPayment  = selectPayment;
+</script>
+</body>
+</html>
+
